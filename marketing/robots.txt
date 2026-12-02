@@ -1,0 +1,6 @@
+# https://playparalegalquest.com
+User-agent: *
+Allow: /
+Disallow: /app/
+
+Sitemap: https://playparalegalquest.com/sitemap.xml
