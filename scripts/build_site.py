@@ -1098,8 +1098,11 @@ def blog_post(p):
 <section class="wrap">
   <div class="cta-band">
     <h2>Practise, don't just read</h2>
-    <p>Free questions with explanations, or the staged game across all eight areas for $20.</p>
-    <a class="btn btn-primary" href="/free-practice-questions/">Try free questions</a>
+    <p>Six free questions with full explanations, or the staged game across all eight practice areas for $20 — one time, no subscription.</p>
+    <div class="hero-actions" style="justify-content:center">
+      <a class="btn btn-primary" href="/pricing/">Start the $20 pilot</a>
+      <a class="btn btn-ghost" href="/free-practice-questions/">Try six free questions</a>
+    </div>
   </div>
 </section>"""
     return doc(f"blog/{p['slug']}/", f"{p['title']} | Paralegal Quest", p["desc"], body, schema=schema, og_type="article")
