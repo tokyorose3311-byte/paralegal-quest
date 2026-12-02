@@ -618,9 +618,7 @@ def area_page(a):
   <h2>Related practice areas</h2>
   <ul>{rel}</ul>
 </section>"""
-    desc = f"{a['short']} Free sample question, the topics tested, and staged practice for the paralegal certification exam."
-    if len(desc) > 158:
-        desc = desc[:155].rsplit(" ", 1)[0] + "."
+    desc = f"Six {a['name']} practice questions with explanations, the topics tested, and staged exam practice for paralegal students."
     return doc(
         f"practice-areas/{a['slug']}/",
         f"{a['name']} Practice Questions | Paralegal Quest",
