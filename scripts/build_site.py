@@ -52,6 +52,7 @@ def doc(slug, title, desc, body, schema=None, og_type="website", noindex=False):
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <meta name="robots" content="{robots}">
+<meta name="google-site-verification" content="yDVHJjbdyVsQuI2_1u8XOvxOWJct_iFHxV0k83wrKS8">
 <link rel="canonical" href="{url}">
 <meta property="og:site_name" content="Paralegal Quest">
 <meta property="og:type" content="{og_type}">
@@ -349,6 +350,63 @@ AREAS = [
     },
 ]
 
+
+CIVIL_EXTRA = [
+    ("After filing the complaint, how long does a plaintiff have to serve the defendant under the Federal Rules of Civil Procedure?",
+     ["30 days", "60 days", "90 days", "One year"], 2,
+     "Rule 4(m) gives 90 days after the complaint is filed. Miss it without good cause and the court may dismiss the action — usually without prejudice, but the clock has cost you months."),
+    ("How many interrogatories may a party serve on another party without leave of court or a stipulation?",
+     ["10", "25", "50", "Unlimited"], 1,
+     "Rule 33(a)(1) caps interrogatories at 25, including subparts. Many states set a different number, which is why reading your jurisdiction's rule matters more than memorising the federal one."),
+    ("A party is served with requests for admission and does not respond within 30 days. What is the consequence?",
+     ["Nothing — responses are optional", "The requests are deemed admitted", "The court automatically sanctions the party", "The requests are withdrawn"], 1,
+     "Under Rule 36(a)(3) the matter is admitted unless a written answer or objection arrives within 30 days. Deemed admissions are one of the quietest ways a case is lost."),
+    ("What must the moving party show to win summary judgment?",
+     ["That the facts are more likely true than not", "That there is no genuine dispute of material fact and the movant is entitled to judgment as a matter of law", "That the opposing party failed to answer", "That the evidence is clear and convincing"], 1,
+     "Rule 56(a). Note what it is not: summary judgment is not a trial on the papers and not a credibility contest — if a material fact is genuinely disputed, the motion fails."),
+    ("In a federal civil case, how long after entry of judgment does a party have to file a notice of appeal?",
+     ["14 days", "30 days", "60 days", "90 days"], 1,
+     "Federal Rule of Appellate Procedure 4(a)(1)(A): 30 days. When the United States is a party it is 60. The deadline is jurisdictional — late means no appeal, whatever the merits."),
+]
+CIVIL_PITFALLS = [
+    "Treating venue as if it were jurisdiction. A court can have both kinds of jurisdiction and still be the wrong place to file; the remedy is transfer, not dismissal.",
+    "Blowing the service window. The 90-day clock under Rule 4(m) runs from filing, not from when you got around to it.",
+    "Confusing interrogatories with depositions — written questions answered under oath in writing, versus oral testimony taken live.",
+    "Raising an argument for the first time at trial when it belonged in the summary judgment motion.",
+]
+
+CRIMINAL_EXTRA = [
+    ("What is the primary purpose of an arraignment?",
+     ["To set bail", "To inform the defendant of the charges and take a plea", "To conduct discovery", "To sentence the defendant"], 1,
+     "The arraignment is where the charge is read, counsel is confirmed, and a plea is entered. Bail may be addressed at the same hearing, but it is not the purpose of it."),
+    ("Which amendment protects against excessive bail?",
+     ["Fourth", "Fifth", "Sixth", "Eighth"], 3,
+     "The Eighth Amendment. It restricts excessive bail, excessive fines and cruel and unusual punishment — it does not create a right to affordable bail in every case."),
+    ("Brady v. Maryland requires the prosecution to disclose:",
+     ["All witness statements", "Evidence favourable to the defence that is material to guilt or punishment", "The defendant's prior record", "Only evidence the defence requests"], 1,
+     "Brady covers exculpatory and impeaching evidence that is material. It is a duty to disclose, not a duty to hunt — but the prosecution is charged with what its own team knows."),
+    ("Under the federal Speedy Trial Act, trial must generally begin within how many days of indictment or information?",
+     ["30 days", "70 days", "120 days", "180 days"], 1,
+     "70 days, subject to excluded periods. The Sixth Amendment right is separate and vaguer — the statute is the one with a number attached."),
+    ("A presentence investigation report is prepared by:",
+     ["The prosecutor", "The defence attorney", "A probation officer", "The judge's clerk"], 2,
+     "Probation prepares the PSI: offence conduct, criminal history, and the guideline calculation the judge starts from. Defence objections to it are a paralegal's routine work."),
+]
+CRIMINAL_PITFALLS = [
+    "Missing the deadlines that decide everything: custody status, the arraignment date, speedy-trial clocks.",
+    "Assuming discovery works the same way it does in civil cases — the prosecution's constitutional disclosure duty has no civil equivalent.",
+    "Treating bail as punishment. It is risk management: flight risk and danger to the community.",
+    "Letting a client plead without a record that the plea was knowing and voluntary — the colloquy exists for exactly that reason.",
+]
+
+for _a in AREAS:
+    if _a["slug"] == "civil-litigation":
+        _a["more_questions"] = CIVIL_EXTRA
+        _a["pitfalls"] = CIVIL_PITFALLS
+    if _a["slug"] == "criminal-law":
+        _a["more_questions"] = CRIMINAL_EXTRA
+        _a["pitfalls"] = CRIMINAL_PITFALLS
+
 AREA_BY_SLUG = {a["slug"]: a for a in AREAS}
 
 
@@ -358,6 +416,23 @@ def area_page(a):
         f'<li><a href="/practice-areas/{s}">{AREA_BY_SLUG[s]["name"]}</a></li>' for s in a["related"]
     )
     q = a["sample"]
+    more = a.get("more_questions", [])
+    extra_questions = "".join(qa(*x) for x in more)
+    pitfalls_html = ""
+    if a.get("pitfalls"):
+        items = "".join(f"<li>{x}</li>" for x in a["pitfalls"])
+        pitfalls_html = f"<h2>Where students lose points</h2><ul>{items}</ul>"
+    all_qs = [q] + more
+    faq_schema = {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {"@type": "Question", "name": x[0],
+             "acceptedAnswer": {"@type": "Answer",
+                                "text": f"{x[1][x[2]]}. {x[3]}"}}
+            for x in all_qs
+        ],
+    }
     body = f"""{crumbs([("Home", "/"), ("Practice areas", "/practice-areas/"), (a["name"], None)])}
 <section class="wrap">
   <p class="eyebrow">Practice area</p>
@@ -374,9 +449,10 @@ def area_page(a):
   <ul>{topics}</ul>
   <h2>How the questions are staged</h2>
   <p>{a["stage_note"]} You answer one question at a time, get the explanation immediately, and earn points toward your school's standing on the leaderboard.</p>
-  <h2>A sample question</h2>
-  {qa(q[0], q[1], q[2], q[3])}
-  <div class="callout">Every question in the bank ships with an explanation like this one — the reasoning matters more than the score.</div>
+  <h2>Practice questions</h2>
+  {qa(*q)}
+  {extra_questions}
+  {pitfalls_html}
 </section>
 
 <section class="wrap">
@@ -399,7 +475,7 @@ def area_page(a):
         f"{a['name']} Practice Questions | Paralegal Quest",
         desc,
         body,
-        schema=[breadcrumb_schema([("Home", "/"), ("Practice areas", "/practice-areas/"), (a["name"], f"/practice-areas/{a['slug']}.html")])],
+        schema=[breadcrumb_schema([("Home", "/"), ("Practice areas", "/practice-areas/"), (a["name"], f"/practice-areas/{a['slug']}/")])] + ([faq_schema] if more else []),
         og_type="article",
     )
 
