@@ -77,7 +77,6 @@ def doc(slug, title, desc, body, schema=None, og_type="website", noindex=False):
       <a href="/practice-areas/">Practice areas</a>
       <a href="/free-practice-questions/">Free questions</a>
       <a href="/pricing/">Pricing</a>
-      <a href="/for-schools/">For schools</a>
       <a href="/how-it-works/">How it works</a>
     </nav>
     <a class="btn btn-primary header-cta" href="/app/">Play free</a>
@@ -107,7 +106,7 @@ def doc(slug, title, desc, body, schema=None, og_type="website", noindex=False):
         <h4>Program</h4>
         <ul>
           <li><a href="/pricing/">Pricing</a></li>
-          <li><a href="/for-schools/">For paralegal programs</a></li>
+          <li><a href="/pricing/">Classroom licenses</a></li>
           <li><a href="/how-it-works/">How it works</a></li>
           <li><a href="/faq/">FAQ</a></li>
           <li><a href="mailto:{EMAIL}">{EMAIL}</a></li>
@@ -565,7 +564,7 @@ def home_page():
   <div class="cta-band">
     <h2>For paralegal programs</h2>
     <p>Classroom licenses give every student a code, instructors a question editor, and the program a school standing on the leaderboard.</p>
-    <a class="btn btn-primary" href="/for-schools/">See classroom licenses</a>
+    <a class="btn btn-primary" href="/pricing/">See classroom licenses</a>
   </div>
 </section>
 
@@ -668,7 +667,13 @@ def pricing_page():
   <p>Pay once and get a pilot access code by email, then sign in and start. The pilot exists so students can use the full bank before their exam without committing to a subscription.</p>
   <p><a class="btn btn-primary" href="/app/">Start the pilot</a></p>
   <h2>Classroom license</h2>
-  <p>Built for programs that want the whole cohort practicing together: a code per student, class and school standings on the leaderboard, and an editor so instructors can add questions that match their syllabus.</p>
+  <p>Built for programs that want the whole cohort practicing together.</p>
+  <ul>
+    <li>A code per student — no per-seat billing surprises and no student cards on file.</li>
+    <li>Class and school standings on the leaderboard, so the program competes, not just the individual.</li>
+    <li>A question editor, with bulk upload, so a whole unit's questions can match your syllabus.</li>
+    <li>Assign by unit before class, use the board as low-stakes weekly accountability, or set all eight areas as cumulative review before the exam.</li>
+  </ul>
   <p>Email <a href="mailto:{EMAIL}">{EMAIL}</a> with your program name and roughly how many students you have, and we will send terms.</p>
   <h2>What we will not do</h2>
   <p>No auto-renewing subscription, no upsell to a "premium" tier of the same questions, and no selling your data. If the pilot is not right for you, tell us.</p>
@@ -680,42 +685,6 @@ def pricing_page():
     return doc("pricing/", "Pricing — $20 Pilot Access and Classroom Licenses",
                "Individual pilot access is $20, one time. Classroom licenses give paralegal programs student codes, school leaderboards and a question editor.",
                body, schema=schema)
-
-
-def schools_page():
-    body = f"""{crumbs([("Home", "/"), ("For schools", None)])}
-<section class="wrap">
-  <p class="eyebrow">For paralegal programs</p>
-  <h1>Make practice the part students do not skip</h1>
-  <p class="lede">Paralegal Quest gives a cohort a shared game: staged cases, points, and a leaderboard where the program competes against other programs. Instructors get the codes and the question editor.</p>
-  <div class="hero-actions"><a class="btn btn-primary" href="mailto:{EMAIL}">Ask about a classroom license</a></div>
-</section>
-
-<section class="wrap">
-  <h2>What a classroom license includes</h2>
-  <div class="grid">
-    <div class="card"><h3>One code per student</h3><p>Issue a code to each student — no per-seat billing surprises, no student credit cards.</p></div>
-    <div class="card"><h3>School standings</h3><p>Individual, class and school leaderboards. Students see their program on the board, not just themselves.</p></div>
-    <div class="card"><h3>Question editor</h3><p>Add questions that match your syllabus, your state's rules, or the topics your cohort keeps missing.</p></div>
-    <div class="card"><h3>Eight practice areas</h3><p>Civil litigation, criminal, family, estate, consumer, court procedures, codes and rules, federal law.</p></div>
-  </div>
-</section>
-
-<section class="wrap prose">
-  <h2>How instructors use it</h2>
-  <ol>
-    <li><strong>Before a unit.</strong> Assign the matching practice area so students arrive already familiar with the vocabulary.</li>
-    <li><strong>During the term.</strong> Use the leaderboard as low-stakes accountability — a weekly standing, not a graded test.</li>
-    <li><strong>Before the exam.</strong> Assign every stage across all eight areas as a cumulative review.</li>
-    <li><strong>Between terms.</strong> Add your own questions to match changes in the syllabus or state rules.</li>
-  </ol>
-  <h2>Getting started</h2>
-  <p>Email <a href="mailto:{EMAIL}">{EMAIL}</a> with your program, the course this would support, and roughly how many students per term. We will send license terms and set up your codes.</p>
-  <div class="callout">Already using it in a class? Bulk question uploads are supported, so a whole unit's questions can go in at once.</div>
-</section>"""
-    return doc("for-schools/", "For Paralegal Programs — Classroom Licenses",
-               "Classroom licenses for paralegal programs: a code per student, class and school leaderboards, and a question editor for instructors.",
-               body, schema=[breadcrumb_schema([("Home", "/"), ("For schools", "/for-schools")])])
 
 
 def how_page():
@@ -814,7 +783,6 @@ def main():
         ("practice-areas/", areas_hub()),
         ("free-practice-questions/", questions_hub()),
         ("pricing/", pricing_page()),
-        ("for-schools/", schools_page()),
         ("how-it-works/", how_page()),
         ("faq/", faq_page()),
     ]
@@ -839,7 +807,7 @@ def main():
 
     urls = [
         ("", "1.0"), ("practice-areas/", "0.9"), ("free-practice-questions/", "0.9"),
-        ("pricing/", "0.8"), ("for-schools/", "0.8"), ("how-it-works/", "0.7"), ("faq/", "0.7"),
+        ("pricing/", "0.8"), ("how-it-works/", "0.7"), ("faq/", "0.7"),
     ]
     urls += [(f"practice-areas/{a['slug']}/", "0.8") for a in AREAS]
     urls += [(f"free-practice-questions/{g['slug']}/", "0.8") for g in GUIDES]
