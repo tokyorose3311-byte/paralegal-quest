@@ -399,6 +399,157 @@ CRIMINAL_PITFALLS = [
     "Letting a client plead without a record that the plea was knowing and voluntary — the colloquy exists for exactly that reason.",
 ]
 
+
+FAMILY_EXTRA = [
+    ("What is the general term for the document that formally initiates a divorce case?",
+     ["Motion to dismiss", "Summons", "Complaint", "Petition for dissolution"], 3,
+     "Many states open a divorce with a Petition for Dissolution of Marriage; others use a Complaint for Divorce. Knowing which your state uses decides how the whole file is captioned."),
+    ("Which document typically requires both parties to disclose income, assets, and debts?",
+     ["Petition", "Financial affidavit or financial statement", "Custody evaluation", "Decree"], 1,
+     "Financial affidavits are mandatory disclosure in most family cases. An incomplete one is one of the fastest ways to lose credibility with the court."),
+    ("Temporary orders in a family law case are used to:",
+     ["Replace the final judgment", "Address urgent issues such as custody, support and use of the home while the case is pending", "Seal the court record", "Finalise the divorce early"], 1,
+     "Temporary orders set the rules for the months the case is open — who lives where, who pays what — and they are modifiable until final judgment."),
+    ("What is the primary role of a mediator in a family law case?",
+     ["File paperwork with the court", "Decide the outcome for the parties", "Represent one party's interests", "Facilitate agreement between the parties"], 3,
+     "A mediator is a neutral who helps the parties reach their own agreement. A mediator who starts deciding has stopped mediating."),
+    ("The final document that legally ends a marriage is generally called:",
+     ["Petition for dissolution", "Financial affidavit", "Motion for temporary orders", "Decree of divorce or judgment of dissolution"], 3,
+     "The decree (or judgment of dissolution) is the court's final order. Everything after it — enforcement, modification — starts from that document."),
+]
+FAMILY_PITFALLS = [
+    "Missing service. Whether the other side has been served sets every deadline downstream.",
+    "Treating temporary orders as permanent — they are interim and modifiable.",
+    "Filing a financial affidavit that is incomplete or rounded; it is a sworn document.",
+]
+
+ESTATE_EXTRA = [
+    ("For a will to be considered validly executed in most states, it generally must be:",
+     ["Verbally recorded only", "Signed by the testator and witnessed according to state formalities", "Notarised but never signed", "Handwritten only, with no witnesses"], 1,
+     "Signature plus the witnesses your state requires. A self-proving affidavit is common but separate — it proves the will, it does not execute it."),
+    ("Probate is best described as:",
+     ["A pre-death planning document", "A tax filing only", "A type of trust", "The court-supervised process of administering a deceased person's estate"], 3,
+     "Probate is the court's oversight of the estate: proving the will, appointing the personal representative, and supervising distribution."),
+    ("One of the executor's key duties during administration is to:",
+     ["Sell all estate property regardless of the will's terms", "Inventory assets and pay valid debts and taxes before distribution", "Avoid contacting any creditors", "Distribute assets immediately before paying any debts"], 1,
+     "Inventory first, then debts and taxes, then distribution. Reverse that order and the executor can be personally liable for the shortfall."),
+    ("A living trust (revocable trust) is generally used to:",
+     ["Automatically pay off all estate debts", "Apply only after the grantor's death", "Replace the need for a will in all cases", "Hold and manage assets during life and pass them outside probate at death"], 3,
+     "The point of a revocable trust is control during life plus probate avoidance at death — not tax magic, and not a substitute for a will in every case."),
+    ("Before an estate can be formally closed, the executor typically must:",
+     ["Distribute assets with no documentation", "Avoid notifying beneficiaries", "Provide a final accounting showing all transactions", "Skip filing any final accounting"], 2,
+     "A final accounting of income, expenses and distributions is what lets the court close the estate and release the executor."),
+]
+ESTATE_PITFALLS = [
+    "Assuming a will avoids probate — it does not; a trust or beneficiary designations are what do that.",
+    "Distributing before creditors are resolved.",
+    "Missing the state variation: probate thresholds, community property, and will formalities all differ.",
+]
+
+CONSUMER_EXTRA = [
+    ("Which federal agency is the primary enforcer of the Fair Debt Collection Practices Act?",
+     ["The SEC", "The Federal Trade Commission", "The FCC", "The Department of Labour"], 1,
+     "The FTC enforces the FDCPA; the CFPB also has authority over consumer finance. Neither one sues for the individual consumer — private actions are how most FDCPA claims are brought."),
+    ("Under the Fair Credit Reporting Act, how long does a credit bureau generally have to investigate a dispute?",
+     ["7 days", "30 days", "60 days", "90 days"], 1,
+     "30 days in most cases (45 if the consumer provides additional information during the period). The bureau must then correct, verify, or delete the item."),
+    ("The Truth in Lending Act is primarily concerned with:",
+     ["Debt collection conduct", "Credit card fraud", "Disclosure of credit terms such as the APR and finance charge", "Warranty terms"], 2,
+     "TILA is a disclosure statute: the lender must tell the borrower the real cost of credit, in a prescribed format, before they sign."),
+    ("The Magnuson-Moss Warranty Act governs:",
+     ["Debt collection", "Written warranties on consumer products", "Credit reporting", "Small claims procedure"], 1,
+     "It sets the rules for written warranties — full versus limited — and allows a consumer to recover attorney's fees when a warranty is breached."),
+    ("A debt collector may contact a consumer at work:",
+     ["At any time", "Only if the employer permits it", "Only with a court order", "Never, under any circumstances"], 1,
+     "The FDCPA bars contact at a place of employment if the collector knows the employer prohibits it — which is why a paralegal documents that call early."),
+]
+CONSUMER_PITFALLS = [
+    "Missing the 30-day validation window — dispute in writing and in time, or the collector may assume the debt is valid.",
+    "Treating every collector as covered; the FDCPA applies to third-party collectors, not to the original creditor in most cases.",
+    "Quoting a state consumer statute without checking whether the client's state has one and what it adds.",
+]
+
+COURT_EXTRA = [
+    ("Under the Federal Rules, who may serve process?",
+     ["Any party to the case", "Any person at least 18 years old who is not a party", "Only a marshal", "The plaintiff's attorney"], 1,
+     "Rule 4(c)(2): anyone 18 or older and not a party. That is why a paralegal cannot serve — they are part of the case team, even when they are not the named party."),
+    ("A summons in a federal civil case must inform the defendant that they have how long to respond?",
+     ["7 days", "21 days", "30 days", "60 days"], 1,
+     "Rule 12(a)(1)(A)(i): 21 days after service, 60 if the defendant is outside the United States or is the United States itself."),
+    ("Proof of service is typically established by:",
+     ["A verbal statement in court", "An affidavit or certificate of service filed with the court", "The plaintiff's own notes", "A text message to the defendant"], 1,
+     "Proof of service is a document — a signed affidavit or certificate — and without it the clock on the defendant's response may never start."),
+    ("The single most important calendaring rule for a paralegal is to:",
+     ["Calendar the hearing date only", "Calendar every deadline from the trigger event, with the counting method the rules require", "Rely on the court to remind the parties", "Calendar deadlines a week early and stop"], 1,
+     "Deadlines run from events, not from dates on a list: service, entry of order, receipt of discovery. Count the way the rule counts — calendar days versus court days, and whether the trigger day counts."),
+    ("A request to move a hearing to a later date is made by:",
+     ["A phone call to the clerk", "A motion for a continuance", "A notice of appearance", "An amended complaint"], 1,
+     "A continuance is a motion, and it usually needs to show good cause and the other side's position. Some judges require a proposed order with it."),
+]
+COURT_PITFALLS = [
+    "Counting deadlines in calendar days when the rule says court days — or forgetting that the trigger day itself usually does not count.",
+    "Filing without checking the judge's standing order; local rules decide formatting, page limits and courtesy copies.",
+    "Assuming e-filing is acceptance — the filing is not complete until the confirmation is saved and docketed.",
+]
+
+CODES_EXTRA = [
+    ("Statutes passed by Congress are codified in the:",
+     ["Code of Federal Regulations", "United States Code", "Federal Register", "Model Rules"], 1,
+     "The U.S. Code is the subject arrangement of statutes. The C.F.R. holds agency regulations; the Federal Register is the daily publication where rules are proposed and adopted."),
+    ("Proposed and newly adopted federal agency rules are published first in the:",
+     ["United States Code", "Federal Register", "Code of Federal Regulations", "Congressional Record"], 1,
+     "The Federal Register is the daily journal. Once final, the rule is codified by subject in the C.F.R."),
+    ("The Federal Rules of Civil Procedure govern:",
+     ["Criminal prosecutions", "Civil actions in federal district courts", "State court procedure", "Administrative hearings"], 1,
+     "The FRCP applies in federal civil practice. State courts have their own rules, often modelled on the federal ones but not identical."),
+    ("The Model Rules of Professional Conduct are:",
+     ["Binding federal law", "A model code that states adopt, often with changes", "A court's local rules", "A statute governing paralegals only"], 1,
+     "The ABA Model Rules are a template. Your state's adopted version is what governs — and the comments often matter as much as the rule text."),
+    ("A paralegal giving a client legal advice would most likely be:",
+     ["Fine, if supervised", "Engaging in the unauthorised practice of law", "Protected by the First Amendment", "Allowed if the client asks"], 1,
+     "Giving legal advice is the practice of law. A paralegal may explain procedure and relay advice the attorney has given — not substitute their own judgment."),
+]
+CODES_PITFALLS = [
+    "Confusing the U.S. Code (statutes) with the C.F.R. (agency regulations). They cite differently and mean different things.",
+    "Citing the Model Rules when your state has amended them.",
+    "Quoting a rule without its subdivision — the exception usually lives in the subsection.",
+]
+
+FEDERAL_EXTRA = [
+    ("Federal diversity jurisdiction generally requires:",
+     ["Any two parties from different states", "Complete diversity and an amount in controversy over $75,000", "A federal question", "A state law claim only"], 1,
+     "Complete diversity — no plaintiff shares a state with any defendant — plus more than $75,000. One shared state destroys diversity for the whole case."),
+    ("A claim 'arises under' federal law when it is based on:",
+     ["State common law", "The Constitution, a federal statute, or a treaty", "A local ordinance", "A contract between two companies"], 1,
+     "Federal question jurisdiction under 28 U.S.C. § 1331. Whether the claim arises under federal law is judged from the plaintiff's well-pleaded complaint."),
+    ("The Supremacy Clause means that:",
+     ["States may ignore federal law they disagree with", "Federal law prevails over conflicting state law", "Federal courts hear all state cases", "Treaties have no effect on states"], 1,
+     "Article VI: the Constitution, federal statutes and treaties are supreme. Preemption is the doctrine that follows from it."),
+    ("A writ of habeas corpus is used to:",
+     ["Compel a witness to testify", "Challenge the lawfulness of a person's detention", "Appeal a civil judgment", "Subpoena documents"], 1,
+     "Habeas is a collateral attack on custody — not a direct appeal. Federal habeas for state prisoners runs through 28 U.S.C. § 2254."),
+    ("To have standing in federal court, a plaintiff must show:",
+     ["A financial interest in the outcome", "An injury in fact, fairly traceable to the defendant, that the court can redress", "That they are a US citizen", "That they notified the defendant first"], 1,
+     "The three-part test. Congress can create standing by statute, but the constitutional core — injury, causation, redressability — cannot be waived."),
+]
+FEDERAL_PITFALLS = [
+    "Assuming any federal issue makes a case federal; the well-pleaded complaint rule usually decides it.",
+    "Forgetting that personal jurisdiction and subject matter jurisdiction are tested separately, and only one of them can be waived.",
+    "Treating venue as a jurisdictional defect when it is usually curable by transfer.",
+]
+
+for _a in AREAS:
+    _extra = {
+        "family-law": (FAMILY_EXTRA, FAMILY_PITFALLS),
+        "estate-law": (ESTATE_EXTRA, ESTATE_PITFALLS),
+        "consumer-law": (CONSUMER_EXTRA, CONSUMER_PITFALLS),
+        "court-procedures": (COURT_EXTRA, COURT_PITFALLS),
+        "codes-and-rules": (CODES_EXTRA, CODES_PITFALLS),
+        "federal-law": (FEDERAL_EXTRA, FEDERAL_PITFALLS),
+    }
+    if _a["slug"] in _extra:
+        _a["more_questions"], _a["pitfalls"] = _extra[_a["slug"]]
+
 for _a in AREAS:
     if _a["slug"] == "civil-litigation":
         _a["more_questions"] = CIVIL_EXTRA
