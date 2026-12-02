@@ -1,7 +1,9 @@
 [build]
+  command = "bash netlify/build.sh"
   publish = "build/web"
   functions = "netlify/functions"
 
+# Existing pages that must keep their exact paths.
 [[redirects]]
   from = "/success.html"
   to = "/success.html"
@@ -17,7 +19,19 @@
   to = "/privacy-policy.html"
   status = 200
 
+# The Flutter game lives under /app/ (built with --base-href /app/).
+[[redirects]]
+  from = "/app"
+  to = "/app/"
+  status = 301
+
+[[redirects]]
+  from = "/app/*"
+  to = "/app/index.html"
+  status = 200
+
+# Anything else that is not a real file is a genuine 404.
 [[redirects]]
   from = "/*"
-  to = "/index.html"
-  status = 200
+  to = "/404.html"
+  status = 404

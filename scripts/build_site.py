@@ -1,0 +1,865 @@
+#!/usr/bin/env python3
+"""Generate the crawlable marketing site for playparalegalquest.com.
+
+Output goes to marketing/ (static HTML, copied into build/web by netlify/build.sh).
+The Flutter game itself is served from /app/ — everything here is plain HTML so
+search engines can read it.
+
+Usage: python3 scripts/build_site.py
+"""
+import os
+import pathlib
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+OUT = ROOT / "marketing"
+SITE = "https://playparalegalquest.com"
+TODAY = "2026-12-02"
+EMAIL = "questforwondersbooks@gmail.com"
+
+# ---------------------------------------------------------------- helpers
+
+
+def slug_to_path(slug):
+    if not slug:
+        return "index.html"
+    if slug.endswith("/"):
+        return slug + "index.html"
+    return slug
+
+
+def doc(slug, title, desc, body, schema=None, og_type="website", noindex=False):
+    # keep prose sections left-aligned with the rest of the page
+    import re as _re
+    body = _re.sub(r'<section class="wrap prose">(.*?)</section>',
+                   r'<section class="wrap"><div class="prose">\1</div></section>',
+                   body, flags=_re.S)
+    body = _re.sub(r'<section class="wrap hero">', '<section class="hero wrap">', body)
+    url = f"{SITE}/{slug}" if slug else f"{SITE}/"
+    robots = "noindex,follow" if noindex else "index,follow"
+    schema_html = ""
+    for block in schema or []:
+        import json
+        schema_html += (
+            '\n<script type="application/ld+json">'
+            + json.dumps(block, separators=(",", ":"))
+            + "</script>"
+        )
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<meta name="robots" content="{robots}">
+<link rel="canonical" href="{url}">
+<meta property="og:site_name" content="Paralegal Quest">
+<meta property="og:type" content="{og_type}">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{SITE}/icons/Icon-512.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{title}">
+<meta name="twitter:description" content="{desc}">
+<meta name="twitter:image" content="{SITE}/icons/Icon-512.png">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/icons/Icon-192.png">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{{"@context":"https://schema.org","@type":"Organization","name":"Paralegal Quest","url":"{SITE}/","logo":"{SITE}/icons/Icon-512.png","email":"{EMAIL}"}}</script>{schema_html}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/"><span class="brand-mark">PQ</span> Paralegal Quest</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/practice-areas/">Practice areas</a>
+      <a href="/free-practice-questions/">Free questions</a>
+      <a href="/pricing/">Pricing</a>
+      <a href="/for-schools/">For schools</a>
+      <a href="/how-it-works/">How it works</a>
+    </nav>
+    <a class="btn btn-primary header-cta" href="/app/">Play free</a>
+  </div>
+</header>
+<main id="main">
+{body}
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="/"><span class="brand-mark">PQ</span> Paralegal Quest</a>
+        <p style="margin-top:12px;max-width:34ch">Staged, game-style practice for paralegal students and the programs that teach them.</p>
+      </div>
+      <div>
+        <h4>Learn</h4>
+        <ul>
+          <li><a href="/practice-areas/">All practice areas</a></li>
+          <li><a href="/free-practice-questions/">Free practice questions</a></li>
+          <li><a href="/free-practice-questions/hearsay/">Hearsay explained</a></li>
+          <li><a href="/free-practice-questions/jurisdiction/">Jurisdiction explained</a></li>
+          <li><a href="/free-practice-questions/burden-of-proof/">Burden of proof</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Program</h4>
+        <ul>
+          <li><a href="/pricing/">Pricing</a></li>
+          <li><a href="/for-schools/">For paralegal programs</a></li>
+          <li><a href="/how-it-works/">How it works</a></li>
+          <li><a href="/faq/">FAQ</a></li>
+          <li><a href="mailto:{EMAIL}">{EMAIL}</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      <p>Paralegal Quest is an independent study tool for educational use. It is not legal advice, and it is not affiliated with or endorsed by NALA, any state bar, or any certifying body. Questions reflect general U.S. principles; rules vary by state and by jurisdiction — always verify against the rules that govern your exam and your state.</p>
+      <p>© 2026 Paralegal Quest. <a href="/privacy-policy.html">Privacy policy</a>.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
+"""
+
+
+def card(href, title, text, cta="Explore"):
+    return f"""<div class="card"><h3><a href="{href}">{title}</a></h3><p>{text}</p><p class="more">→ {cta}</p></div>"""
+
+
+def qa(question, choices, correct_index, explanation):
+    items = "".join(f"<li>{c}</li>" for c in choices)
+    return f"""<div class="qa">
+<p class="q">{question}</p>
+<ol type="A">{items}</ol>
+<p class="answer"><strong>Answer: {'ABCD'[correct_index]}.</strong> {explanation}</p>
+</div>"""
+
+
+def crumbs(items):
+    links = []
+    for i, (label, href) in enumerate(items):
+        if href:
+            links.append(f'<a href="{href}">{label}</a>')
+        else:
+            links.append(label)
+    inner = " / ".join(links)
+    return f'<div class="wrap crumbs">{inner}</div>'
+
+
+def breadcrumb_schema(items):
+    return {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "name": label,
+             "item": f"{SITE}{href}" if href else f"{SITE}/"}
+            for i, (label, href) in enumerate(items)
+        ],
+    }
+
+
+# ---------------------------------------------------------------- practice areas
+
+AREAS = [
+    {
+        "slug": "civil-litigation",
+        "name": "Civil Litigation",
+        "short": "Pleadings, discovery, motions, trial and appeal — the full arc of a civil case.",
+        "intro": "Civil litigation is the backbone of paralegal work: a dispute between two private parties, carried from the first pleading to judgment and sometimes to appeal. The questions here track that arc, so you practice the sequence the way a real file moves — not as isolated trivia.",
+        "topics": [
+            "Jurisdiction, venue and the choice of forum",
+            "Pleadings: complaint, answer, counterclaim, reply",
+            "Service of process and proof of service",
+            "Discovery devices: interrogatories, requests for production, requests for admission, depositions",
+            "Motions practice, including motions to dismiss and summary judgment",
+            "Trial preparation, exhibit lists and witness lists",
+            "Post-trial motions and the appeals process",
+        ],
+        "stage_note": "Each question lands inside a stage of the case — pleadings, discovery, pre-trial motions, trial, post-trial — so the sequence becomes muscle memory.",
+        "sample": (
+            "A defendant believes the plaintiff's complaint does not state a claim on which relief can be granted. What is the standard pretrial response?",
+            ["A motion for summary judgment", "A motion to dismiss for failure to state a claim", "A motion in limine", "A notice of appeal"],
+            1,
+            "A Rule 12(b)(6) motion to dismiss challenges the legal sufficiency of the complaint. Summary judgment comes later, after discovery, and asks whether the facts are genuinely in dispute. A motion in limine excludes evidence at trial; an appeal comes after judgment.",
+        ),
+        "related": ["federal-law", "court-procedures", "codes-and-rules"],
+    },
+    {
+        "slug": "criminal-law",
+        "name": "Criminal Law",
+        "short": "Intake and custody, arraignment and bail, discovery, pleas, trial and sentencing.",
+        "intro": "Criminal practice runs on deadlines: custody status, arraignment dates, speedy-trial clocks, discovery cutoffs. The question bank is staged the same way, beginning with the intake call and ending at sentencing.",
+        "topics": [
+            "Client intake, custody status and immediate deadlines",
+            "Arraignment, bail and pretrial release",
+            "Charging documents and probable cause",
+            "Discovery and the prosecution's disclosure obligations",
+            "Plea bargaining and plea colloquies",
+            "Trial rights, jury selection and the rules of evidence",
+            "Sentencing, presentence reports and post-conviction options",
+        ],
+        "stage_note": "Stages: intake and initial charges → arraignment and bail → pretrial discovery → plea bargaining → trial → sentencing.",
+        "sample": (
+            "During intake on a new criminal case, which piece of information is MOST urgent for a paralegal to confirm first?",
+            ["The client's employment history", "Whether the client is currently in custody and any upcoming court dates", "The client's preferred plea", "The victim's contact information"],
+            1,
+            "Custody status and upcoming deadlines — an arraignment date above all — drive the urgency of everything else on the file. Employment history and plea preference matter, but they are not time-critical on day one.",
+        ),
+        "related": ["court-procedures", "codes-and-rules", "federal-law"],
+    },
+    {
+        "slug": "family-law",
+        "name": "Family Law",
+        "short": "Intake, petition, financial disclosure, temporary orders, mediation and judgment.",
+        "intro": "Family law files move fast and carry real consequences: service deadlines, temporary orders, mandatory disclosures. The staged format walks a divorce or custody matter from the first client interview to the final judgment.",
+        "topics": [
+            "Client intake and conflict checks",
+            "Filing the petition and service of process",
+            "Financial disclosures and discovery",
+            "Temporary orders: support, custody, possession",
+            "Mediation and settlement conferences",
+            "Final judgment, decree terms and enforcement",
+            "Community property versus equitable distribution (state-dependent)",
+        ],
+        "stage_note": "Stages: intake → filing the petition → discovery and financial disclosures → temporary orders → mediation → final judgment.",
+        "sample": (
+            "During an initial client interview for a divorce case, which piece of information is MOST critical for a paralegal to gather first?",
+            ["The client's preferred settlement outcome", "The opposing party's attorney's name", "The client's social media passwords", "Whether the client has been served with any documents"],
+            3,
+            "Whether the client has already been served sets the response deadline and the urgency of the whole matter. Settlement goals matter, but they come after you know the clock is running.",
+        ),
+        "related": ["civil-litigation", "estate-law", "court-procedures"],
+    },
+    {
+        "slug": "estate-law",
+        "name": "Estate Law",
+        "short": "Estate planning intake, wills, opening probate, administration and distribution.",
+        "intro": "Estate work rewards precision: the wrong witness, the missing signature, the unfunded trust. The staged questions follow a matter from the planning interview through probate to closing the estate.",
+        "topics": [
+            "Estate planning intake: assets, debts, family relationships",
+            "Wills: formalities, witnesses, self-proving affidavits",
+            "Trusts and beneficiary designations",
+            "Opening probate and letters testamentary",
+            "Inventory, accounting and creditor claims",
+            "Distribution of assets and closing the estate",
+            "Intestacy and the state rules that differ",
+        ],
+        "stage_note": "Stages: intake and planning → will drafting and execution → opening probate → estate administration → distribution and trusts → closing the estate.",
+        "sample": (
+            "During estate planning intake, which piece of information is essential to gather first?",
+            ["A full inventory of assets, debts, and family members", "The client's employer's name", "The client's social media accounts", "The client's favorite charity only"],
+            0,
+            "A complete picture of assets, debts and family relationships is the foundation of any estate plan — it determines whether a will is enough or whether trusts and beneficiary designations are needed.",
+        ),
+        "related": ["family-law", "civil-litigation", "codes-and-rules"],
+    },
+    {
+        "slug": "consumer-law",
+        "name": "Consumer Law",
+        "short": "Debt collection, credit reporting, contracts, warranties and small claims.",
+        "intro": "Consumer matters are deadline-driven and statute-specific: validation windows, dispute periods, warranty notice. These questions test the statutes a paralegal actually cites.",
+        "topics": [
+            "Fair Debt Collection Practices Act (FDCPA): validation notices and prohibited conduct",
+            "Fair Credit Reporting Act (FCRA): disputes and reinvestigation",
+            "Truth in Lending Act (TILA) disclosures",
+            "Contracts, unconscionability and unfair trade practice statutes",
+            "Warranties and the Magnuson-Moss Warranty Act",
+            "Debt collection litigation and judgment defenses",
+            "Small claims procedure",
+        ],
+        "stage_note": "Questions move from intake and demand letters through dispute and litigation.",
+        "sample": (
+            "Under the FDCPA, how long does a consumer have after receiving a validation notice to request validation of the debt?",
+            ["15 days", "30 days", "60 days", "90 days"],
+            1,
+            "The consumer has 30 days after receipt of the validation notice. A timely written dispute requires the collector to pause collection until it verifies the debt.",
+        ),
+        "related": ["civil-litigation", "court-procedures", "federal-law"],
+    },
+    {
+        "slug": "court-procedures",
+        "name": "Court Procedures",
+        "short": "Filing, service, docketing, calendaring, e-filing and courtroom practice.",
+        "intro": "Most paralegal errors are procedural, not substantive: a missed filing deadline, a defective proof of service, the wrong local rule. This area drills the mechanics that keep a case alive.",
+        "topics": [
+            "Commencing an action: complaint, filing fees, summons",
+            "Service of process and proof of service",
+            "Docketing, calendaring and deadline calculation",
+            "E-filing rules and document formatting",
+            "Local rules, standing orders and judge-specific requirements",
+            "Courtroom protocol and exhibit handling",
+            "Continuances, scheduling orders and case management",
+        ],
+        "stage_note": "Each stage mirrors a point where procedure decides the outcome — filing, service, scheduling, hearing.",
+        "sample": (
+            "Which document commences a civil action in federal court?",
+            ["A summons", "A motion for judgment", "A complaint", "A notice of appearance"],
+            2,
+            "A civil action begins when the plaintiff files a complaint. The summons is issued after filing and serves to notify the defendant; it does not start the case.",
+        ),
+        "related": ["civil-litigation", "codes-and-rules", "criminal-law"],
+    },
+    {
+        "slug": "codes-and-rules",
+        "name": "Codes & Rules",
+        "short": "The CFR, Federal Register, FRCP, FRE, and the rules of professional conduct.",
+        "intro": "Paralegals are expected to know where the rule lives. This area covers the difference between statutes, regulations and court rules, and the citation habits that follow from it.",
+        "topics": [
+            "Code of Federal Regulations (C.F.R.) and the Federal Register",
+            "Federal Rules of Civil Procedure",
+            "Federal Rules of Evidence",
+            "Federal Rules of Criminal Procedure",
+            "Model Rules of Professional Conduct and unauthorized practice of law",
+            "State codes, local rules and their hierarchy",
+            "Reading and citing authority correctly",
+        ],
+        "stage_note": "Questions build from where a rule is published to how it is applied and cited.",
+        "sample": (
+            "Codified rules issued by federal agencies are published in the:",
+            ["Federal Register only", "United States Code", "Code of Federal Regulations (C.F.R.)", "Federal Rules of Evidence"],
+            2,
+            "Agency rules are first published in the Federal Register as proposed and final rules, then codified by subject in the Code of Federal Regulations. The U.S. Code holds statutes passed by Congress, not agency regulations.",
+        ),
+        "related": ["federal-law", "court-procedures", "civil-litigation"],
+    },
+    {
+        "slug": "federal-law",
+        "name": "Federal Law",
+        "short": "The Constitution, federal statutes, jurisdiction and the federal–state divide.",
+        "intro": "Federal practice questions test structure: who has power, over what, and which court hears it. Getting jurisdiction right is the difference between a case that proceeds and one that is dismissed.",
+        "topics": [
+            "Article III courts and the scope of federal jurisdiction",
+            "Subject matter jurisdiction and diversity",
+            "Personal jurisdiction and minimum contacts",
+            "Federal question versus diversity cases",
+            "Preemption and the Supremacy Clause",
+            "Administrative agencies and judicial review",
+            "Habeas corpus and federal collateral review",
+        ],
+        "stage_note": "Questions progress from the source of federal power through filing and review.",
+        "sample": (
+            "A court's authority to hear a particular type of case is called:",
+            ["Personal jurisdiction", "Venue", "Subject matter jurisdiction", "Standing"],
+            2,
+            "Subject matter jurisdiction is the court's power over the kind of case — for example, federal question or diversity. Personal jurisdiction is power over the parties; venue is the proper geographic location.",
+        ),
+        "related": ["civil-litigation", "codes-and-rules", "court-procedures"],
+    },
+]
+
+AREA_BY_SLUG = {a["slug"]: a for a in AREAS}
+
+
+def area_page(a):
+    topics = "".join(f"<li>{t}</li>" for t in a["topics"])
+    rel = "".join(
+        f'<li><a href="/practice-areas/{s}">{AREA_BY_SLUG[s]["name"]}</a></li>' for s in a["related"]
+    )
+    q = a["sample"]
+    body = f"""{crumbs([("Home", "/"), ("Practice areas", "/practice-areas/"), (a["name"], None)])}
+<section class="wrap">
+  <p class="eyebrow">Practice area</p>
+  <h1>{a["name"]} practice questions</h1>
+  <p class="lede">{a["intro"]}</p>
+  <div class="hero-actions">
+    <a class="btn btn-primary" href="/app/">Practice {a["name"].lower()} now</a>
+    <a class="btn btn-ghost" href="/free-practice-questions/">See free questions</a>
+  </div>
+</section>
+
+<section class="wrap prose">
+  <h2>What this area covers</h2>
+  <ul>{topics}</ul>
+  <h2>How the questions are staged</h2>
+  <p>{a["stage_note"]} You answer one question at a time, get the explanation immediately, and earn points toward your school's standing on the leaderboard.</p>
+  <h2>A sample question</h2>
+  {qa(q[0], q[1], q[2], q[3])}
+  <div class="callout">Every question in the bank ships with an explanation like this one — the reasoning matters more than the score.</div>
+</section>
+
+<section class="wrap">
+  <div class="cta-band">
+    <h2>Practice {a["name"].lower()} in the game</h2>
+    <p>Eight practice areas, staged cases and school leaderboards. Pilot access is $20, one time.</p>
+    <a class="btn btn-primary" href="/pricing/">See pricing</a>
+  </div>
+</section>
+
+<section class="wrap prose">
+  <h2>Related practice areas</h2>
+  <ul>{rel}</ul>
+</section>"""
+    desc = f"{a['short']} Free sample question, the topics tested, and staged practice for the paralegal certification exam."
+    if len(desc) > 158:
+        desc = desc[:155].rsplit(" ", 1)[0] + "."
+    return doc(
+        f"practice-areas/{a['slug']}/",
+        f"{a['name']} Practice Questions | Paralegal Quest",
+        desc,
+        body,
+        schema=[breadcrumb_schema([("Home", "/"), ("Practice areas", "/practice-areas/"), (a["name"], f"/practice-areas/{a['slug']}.html")])],
+        og_type="article",
+    )
+
+
+# ---------------------------------------------------------------- guides
+
+GUIDES = [
+    {
+        "slug": "hearsay",
+        "h1": "Hearsay, explained — with practice questions",
+        "title": "Hearsay Rule Explained (FRE 801) with Practice Questions",
+        "desc": "What hearsay is, what is not hearsay, the major exceptions, and five practice questions with explanations for paralegal students.",
+        "intro": "Hearsay is the single most tested evidence concept on paralegal exams — and the one most often half-learned. The definition is short; the exceptions are where the points live.",
+        "sections": [
+            ("The definition", "<p>Under Federal Rule of Evidence 801, hearsay is an <strong>out-of-court statement offered to prove the truth of the matter it asserts</strong>. Three pieces have to line up: it is a statement (an assertion, spoken, written or nonverbal), it was made outside the current hearing, and it is being offered for its truth.</p><p>That last piece is where most students slip. If a statement is offered to show that it was said — not that it was true — it is not hearsay at all.</p>"),
+            ("What is not hearsay", "<p>Rule 801(d) carves out two categories that are defined as <em>not hearsay</em> rather than as exceptions:</p><ul><li><strong>Prior statements by the declarant</strong> — for example, a prior inconsistent statement given under penalty of perjury.</li><li><strong>Opposing party statements</strong> — an admission by a party opponent, offered against that party.</li></ul><p>Neither is a hearsay exception. They never enter the hearsay analysis at all, which is a favorite exam trap.</p>"),
+            ("The exceptions that come up most", "<ul><li><strong>Present sense impression</strong> — a statement describing an event while it is happening or immediately after.</li><li><strong>Excited utterance</strong> — a statement about a startling event made while the speaker is still under the stress of it.</li><li><strong>Then-existing condition</strong> — state of mind, emotion, sensation or physical condition.</li><li><strong>Statements for medical diagnosis or treatment</strong> — made to obtain care, describing symptoms, history or cause.</li><li><strong>Recorded recollection</strong> — a record made when the matter was fresh.</li><li><strong>Business records</strong> — records kept in the regular course of business, made at or near the time by someone with knowledge.</li><li><strong>Public records</strong> — and the residual exception, used rarely.</li></ul>"),
+            ("How the exam asks it", "<p>Most questions give you a scenario and ask whether a statement is admissible. Work in order: Is it a statement? Was it made out of court? Is it offered for its truth? Is the declarant available? Only then do you look for an exception. Answering the exception question first is how candidates talk themselves into the wrong choice.</p>"),
+        ],
+        "questions": [
+            ("Hearsay is generally defined as:", ["Any spoken testimony", "An out-of-court statement offered to prove the truth of what it asserts", "Any statement by a witness who is not present", "A statement made under oath"], 1, "The definition turns on three elements: a statement, made outside the current proceeding, offered for its truth."),
+            ("A plaintiff offers a bystander's statement, 'The light was red,' to prove the light was red. The statement is:", ["Not hearsay, because it describes an event", "Hearsay, because it is offered for its truth", "Inadmissible under the best evidence rule", "An opposing party statement"], 1, "It is an out-of-court assertion offered to prove exactly what it asserts — hearsay, unless an exception applies (a present sense impression would be the likely candidate)."),
+            ("A defendant's own statement, offered against him by the plaintiff, is:", ["Hearsay, but admissible under an exception", "Not hearsay — an opposing party statement", "Inadmissible unless the defendant testifies", "Admissible only if recorded"], 1, "Rule 801(d)(2) defines an opposing party's statement as not hearsay. It is not an exception; it is outside the definition."),
+            ("Which is the strongest example of an excited utterance?", ["A witness's written statement given a week later", "A caller telling the 911 operator, 'He just ran out the back door!'", "A neighbor's opinion about who was at fault", "A police report summary of the incident"], 1, "The statement is made while still under the stress of the startling event — the core of the excited-utterance exception."),
+            ("A hospital record noting the patient's reported symptoms, made for treatment, is typically admissible as:", ["A business record only", "A statement for medical diagnosis or treatment", "Hearsay with no exception", "An opposing party statement"], 1, "Statements made to obtain medical diagnosis or treatment are excepted, and the record may also qualify as a business record."),
+        ],
+        "related": [("Burden of proof and the standards that apply", "/free-practice-questions/burden-of-proof"), ("Jurisdiction", "/free-practice-questions/jurisdiction"), ("Codes & Rules practice", "/practice-areas/codes-and-rules")],
+    },
+    {
+        "slug": "jurisdiction",
+        "h1": "Jurisdiction, explained — with practice questions",
+        "title": "Subject Matter vs Personal Jurisdiction — Practice Questions",
+        "desc": "The difference between subject matter jurisdiction, personal jurisdiction, venue and appellate jurisdiction, with five free practice questions and explanations.",
+        "intro": "Jurisdiction questions look simple and are not. Three different ideas get collapsed into one word: power over the kind of case, power over the parties, and the right place to file.",
+        "sections": [
+            ("Subject matter jurisdiction", "<p>The court's authority over the <strong>type of case</strong>. It cannot be waived or consented to — a judgment entered without it is void. In federal court it comes from Article III: federal question, diversity, or a specific grant of jurisdiction.</p>"),
+            ("Personal jurisdiction", "<p>The court's authority over the <strong>parties</strong>. Built from residence, service within the forum, consent, or minimum contacts that make the exercise of jurisdiction fair. Unlike subject matter jurisdiction, it can be waived by appearing without objecting.</p>"),
+            ("Venue is not jurisdiction", "<p>Venue is the proper <strong>geographic location</strong> — which district within a court system hears the case. A court can have both kinds of jurisdiction and still be the wrong venue. Motion to transfer, not motion to dismiss, is the usual remedy.</p>"),
+            ("Appellate jurisdiction", "<p>The authority of a higher court to <strong>review</strong> a lower court's decision. It is usually limited to final judgments, with narrow interlocutory exceptions.</p>"),
+        ],
+        "questions": [
+            ("A court's authority to hear a particular type of case is called:", ["Personal jurisdiction", "Venue", "Subject matter jurisdiction", "Standing"], 2, "Subject matter jurisdiction is power over the kind of case. Personal jurisdiction is power over the parties; venue is location."),
+            ("A court's authority over the specific people involved in a lawsuit is called:", ["Subject matter jurisdiction", "Personal jurisdiction", "Appellate jurisdiction", "Removal"], 1, "Personal jurisdiction is power over the parties — obtained through residence, service, consent or minimum contacts."),
+            ("A defendant appears and litigates without ever objecting to personal jurisdiction. The objection is:", ["Preserved for appeal", "Waived", "Automatically granted", "Converted into a venue challenge"], 1, "Personal jurisdiction is waivable. Subject matter jurisdiction is the one that is not."),
+            ("A federal court in the wrong district for a properly filed case should typically:", ["Dismiss for lack of subject matter jurisdiction", "Transfer venue", "Remand to state court", "Dismiss for lack of personal jurisdiction"], 1, "Wrong venue is cured by transfer, not dismissal — jurisdiction itself is intact."),
+            ("A court's authority to review a lower court's decision is called:", ["Original jurisdiction", "Appellate jurisdiction", "Diversity jurisdiction", "Supplemental jurisdiction"], 1, "Appellate jurisdiction is the power to review; original jurisdiction is the power to hear a case first."),
+        ],
+        "related": [("Hearsay", "/free-practice-questions/hearsay"), ("Burden of proof", "/free-practice-questions/burden-of-proof"), ("Federal law practice", "/practice-areas/federal-law")],
+    },
+    {
+        "slug": "burden-of-proof",
+        "h1": "Burden of proof, explained — with practice questions",
+        "title": "Burden of Proof Standards — Practice Questions",
+        "desc": "Preponderance, clear and convincing, beyond a reasonable doubt: what each standard means and five practice questions with explanations.",
+        "intro": "Three standards, one ladder. Most exam questions are not asking you to define the phrase — they are asking you to match the standard to the kind of case.",
+        "sections": [
+            ("Preponderance of the evidence", "<p>The civil default: more likely true than not — a feather on the scale, anything over 50 percent. Used for most civil claims, including negligence and breach of contract.</p>"),
+            ("Clear and convincing evidence", "<p>Higher than preponderance, lower than beyond a reasonable doubt. It requires a firm belief that the claim is true. Used where the stakes are elevated: fraud, termination of parental rights, some will contests and punitive damages.</p>"),
+            ("Beyond a reasonable doubt", "<p>The criminal standard. Not certainty — but proof so convincing that no reasonable doubt remains. It applies to every element the prosecution must prove.</p>"),
+            ("Who carries it", "<p>The party bringing the claim carries the burden of persuasion: the plaintiff in a civil case, the prosecution in a criminal case. The burden of <em>production</em> — the duty to come forward with evidence — can shift during trial, which is a different thing from the burden of persuasion and a common exam distinction.</p>"),
+        ],
+        "questions": [
+            ("In most civil cases, the plaintiff must prove the claim by a:", ["Preponderance of the evidence", "Clear and convincing standard", "Reasonable doubt standard", "Prima facie showing only"], 0, "Preponderance — more likely than not — is the default civil standard."),
+            ("Beyond a reasonable doubt applies to:", ["All civil claims", "Criminal cases", "Administrative hearings", "Small claims"], 1, "It is the criminal standard, applied to each element the prosecution must prove."),
+            ("A petition to terminate parental rights generally requires:", ["Preponderance of the evidence", "Clear and convincing evidence", "Beyond a reasonable doubt", "No evidentiary standard"], 1, "Because of the fundamental liberty interest involved, the standard is clear and convincing evidence."),
+            ("The burden of production is best described as:", ["The duty to persuade the factfinder", "The duty to come forward with evidence", "The duty to file a responsive pleading", "The duty to pay filing fees"], 1, "Production is about putting evidence forward; persuasion is about convincing the factfinder at the end."),
+            ("The party who bears the burden of persuasion in a civil case is generally the:", ["Defendant", "Plaintiff", "Judge", "Jury"], 1, "The party bringing the claim carries the burden of persuading the factfinder."),
+        ],
+        "related": [("Hearsay", "/free-practice-questions/hearsay"), ("Jurisdiction", "/free-practice-questions/jurisdiction"), ("Civil litigation practice", "/practice-areas/civil-litigation")],
+    },
+]
+
+GUIDE_BY_SLUG = {g["slug"]: g for g in GUIDES}
+
+
+def guide_page(g):
+    secs = "".join(f"<h2>{h}</h2>{b}" for h, b in g["sections"])
+    questions = "".join(qa(*q) for q in g["questions"])
+    rel = "".join(f'<li><a href="{href}">{label}</a></li>' for label, href in g["related"])
+    body = f"""{crumbs([("Home", "/"), ("Free practice questions", "/free-practice-questions/"), (g["h1"].split(",")[0], None)])}
+<section class="wrap">
+  <p class="eyebrow">Free study guide</p>
+  <h1>{g["h1"]}</h1>
+  <p class="lede">{g["intro"]}</p>
+</section>
+
+<section class="wrap prose">
+  {secs}
+  <h2>Practice questions</h2>
+  <p>Answer first, then read the explanation. That order is what makes the repetition stick.</p>
+  {questions}
+</section>
+
+<section class="wrap">
+  <div class="cta-band">
+    <h2>Want the full staged bank?</h2>
+    <p>Paralegal Quest runs these topics as a staged case with points, explanations and school leaderboards.</p>
+    <a class="btn btn-primary" href="/pricing/">See pricing</a>
+  </div>
+</section>
+
+<section class="wrap prose">
+  <h2>Keep going</h2>
+  <ul>{rel}</ul>
+</section>"""
+    faq_schema = {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {"@type": "Question", "name": q[0],
+             "acceptedAnswer": {"@type": "Answer", "text": f"{q[1][q[2]]}. {q[3]}"}}
+            for q in g["questions"]
+        ],
+    }
+    return doc(
+        f"free-practice-questions/{g['slug']}/",
+        g["title"], g["desc"], body,
+        schema=[faq_schema, breadcrumb_schema([("Home", "/"), ("Free practice questions", "/free-practice-questions/"), (g["h1"].split(",")[0], f"/free-practice-questions/{g['slug']}.html")])],
+        og_type="article",
+    )
+
+
+# ---------------------------------------------------------------- pages
+
+def home_page():
+    areas = "".join(card(f"/practice-areas/{a['slug']}/", a["name"], a["short"], "Practice this area") for a in AREAS)
+    guides = "".join(card(f"/free-practice-questions/{g['slug']}/", g["h1"].split(" — ")[0], g["desc"][:110].rsplit(" ", 1)[0] + "…", "Read and practice") for g in GUIDES)
+    body = f"""<section class="hero wrap">
+  <p class="eyebrow">Paralegal exam prep</p>
+  <h1>Paralegal exam practice that plays like a game</h1>
+  <p class="lede">Paralegal Quest turns certification study into a case you work through stage by stage — intake, discovery, trial — one question at a time. Eight practice areas, an explanation after every answer, and leaderboards that make the repetition stick.</p>
+  <div class="hero-actions">
+    <a class="btn btn-primary" href="/app/">Start the $20 pilot</a>
+    <a class="btn btn-ghost" href="/free-practice-questions/">Try free questions</a>
+  </div>
+  <p class="fineprint">One-time $20 for pilot access. Classroom licenses for paralegal programs. No subscription.</p>
+</section>
+
+<section class="wrap">
+  <h2>How it works</h2>
+  <div class="steps">
+    <div class="step"><h3>Pick a practice area</h3><p>Civil litigation, criminal, family, estate, consumer, court procedures, codes and rules, or federal law.</p></div>
+    <div class="step"><h3>Work the case, stage by stage</h3><p>Each area is a staged matter — intake, filing, discovery, trial — so questions arrive in the order real work does.</p></div>
+    <div class="step"><h3>Answer, then read why</h3><p>Every question carries an explanation. Get it wrong and you learn the rule; get it right and you learn why you were right.</p></div>
+    <div class="step"><h3>Climb the board</h3><p>Points, individual standings and school leaderboards — the accountability that turns a study session into a habit.</p></div>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>Eight practice areas</h2>
+  <p class="sub">The topics that show up on the NALA-style knowledge and skills sections, plus the coursework that precedes them.</p>
+  <div class="grid">{areas}</div>
+</section>
+
+<section class="wrap">
+  <h2>Free practice questions, with the reasoning</h2>
+  <p class="sub">Read the guide, answer the questions, check the explanation. No account needed.</p>
+  <div class="grid">{guides}</div>
+</section>
+
+<section class="wrap">
+  <div class="cta-band">
+    <h2>For paralegal programs</h2>
+    <p>Classroom licenses give every student a code, instructors a question editor, and the program a school standing on the leaderboard.</p>
+    <a class="btn btn-primary" href="/for-schools/">See classroom licenses</a>
+  </div>
+</section>
+
+<section class="wrap prose">
+  <h2>Questions, answered</h2>
+  <p><strong>Is this a certification?</strong> No. Paralegal Quest is practice — study material for exams and coursework, not a credential.</p>
+  <p><strong>How much does it cost?</strong> Individual pilot access is $20, one time. Classroom licenses are arranged per program.</p>
+  <p><strong>Is the content state-specific?</strong> Questions reflect general U.S. principles with a state-variation disclaimer where it matters. Always check your own jurisdiction.</p>
+  <p><a href="/faq/">More questions →</a></p>
+</section>"""
+    schema = [
+        {"@context": "https://schema.org", "@type": "WebSite", "name": "Paralegal Quest", "url": f"{SITE}/"},
+        {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Paralegal Quest",
+         "applicationCategory": "EducationalApplication", "operatingSystem": "Web",
+         "url": f"{SITE}/", "description": "Game-style staged practice questions for paralegal students across eight practice areas.",
+         "offers": {"@type": "Offer", "price": "20.00", "priceCurrency": "USD", "description": "Individual pilot access"}},
+    ]
+    return doc("", "Paralegal Quest — Exam Practice That Plays Like a Game",
+               "Staged, game-style practice for the paralegal certification exam: eight practice areas, instant explanations, points and school leaderboards. Pilot access $20.",
+               body, schema=schema)
+
+
+def areas_hub():
+    cards = "".join(card(f"/practice-areas/{a['slug']}/", a["name"], a["short"], "Practice questions") for a in AREAS)
+    body = f"""{crumbs([("Home", "/"), ("Practice areas", None)])}
+<section class="wrap">
+  <p class="eyebrow">Practice areas</p>
+  <h1>Eight practice areas, one staged case each</h1>
+  <p class="lede">Every area runs like a matter: the questions arrive in the order the work does. Pick the one you are studying and start at intake.</p>
+</section>
+<section class="wrap"><div class="grid">{cards}</div></section>
+<section class="wrap prose">
+  <h2>Why staged instead of shuffled</h2>
+  <p>Random flashcards test recall in a vacuum. A staged case tests recall <em>and</em> sequence — the thing that separates a paralegal who knows the rules from one who can run a file. Each stage has its own questions, its own explanation after every answer, and its own points.</p>
+  <h2>Not sure where to start?</h2>
+  <p>Begin with <a href="/practice-areas/civil-litigation">civil litigation</a> — it touches the most areas of practice — or take the <a href="/free-practice-questions/">free questions</a> first to see the format.</p>
+</section>"""
+    return doc("practice-areas/", "Paralegal Practice Areas — Civil, Criminal, Family & More",
+               "Eight staged practice areas for paralegal exam prep: civil litigation, criminal, family, estate, consumer, court procedures, codes and rules, and federal law.",
+               body, schema=[breadcrumb_schema([("Home", "/"), ("Practice areas", "/practice-areas/")])])
+
+
+def questions_hub():
+    cards = "".join(card(f"/free-practice-questions/{g['slug']}/", g["h1"].split(" — ")[0], g["desc"][:110].rsplit(" ", 1)[0] + "…", "Read the guide") for g in GUIDES)
+    body = f"""{crumbs([("Home", "/"), ("Free practice questions", None)])}
+<section class="wrap">
+  <p class="eyebrow">Free practice</p>
+  <h1>Free paralegal practice questions, with explanations</h1>
+  <p class="lede">Short guides on the concepts that get tested most, each followed by practice questions you can answer right here. No account, no email.</p>
+</section>
+<section class="wrap"><div class="grid">{cards}</div></section>
+<section class="wrap prose">
+  <h2>How to use these</h2>
+  <ol>
+    <li>Read the concept section once, without trying to memorise it.</li>
+    <li>Answer all five questions before checking any answer.</li>
+    <li>Read every explanation, including the ones you got right.</li>
+    <li>Come back in two days and answer again — spaced repetition is the whole trick.</li>
+  </ol>
+  <div class="callout">These are samples. The full bank lives inside the game, staged by case and scored.</div>
+</section>
+<section class="wrap">
+  <div class="cta-band">
+    <h2>Ready for the full bank?</h2>
+    <p>Pilot access is $20, one time, and covers all eight practice areas.</p>
+    <a class="btn btn-primary" href="/pricing/">See pricing</a>
+  </div>
+</section>"""
+    return doc("free-practice-questions/", "Free Paralegal Practice Questions with Explanations",
+               "Free practice questions for paralegal students on hearsay, jurisdiction and burden of proof, each with a worked explanation. No account needed.",
+               body, schema=[breadcrumb_schema([("Home", "/"), ("Free practice questions", "/free-practice-questions/")])])
+
+
+def pricing_page():
+    body = f"""{crumbs([("Home", "/"), ("Pricing", None)])}
+<section class="wrap">
+  <p class="eyebrow">Pricing</p>
+  <h1>Simple pricing, no subscription</h1>
+  <p class="lede">One price for individual study, one arrangement for programs. No monthly charge, no upsell ladder.</p>
+</section>
+
+<section class="wrap">
+  <table>
+    <thead><tr><th>&nbsp;</th><th>Individual pilot</th><th>Classroom license</th></tr></thead>
+    <tbody>
+      <tr><th>Price</th><td><strong>$20</strong>, one time</td><td>Per program — <a href="mailto:{EMAIL}">ask for a quote</a></td></tr>
+      <tr><th>Who it is for</th><td>Students studying on their own</td><td>Paralegal programs and instructors</td></tr>
+      <tr><th>Practice areas</th><td>All eight</td><td>All eight</td></tr>
+      <tr><th>Staged questions and explanations</th><td>Included</td><td>Included</td></tr>
+      <tr><th>Leaderboards</th><td>Individual and regional</td><td>School and classroom standings</td></tr>
+      <tr><th>Student access codes</th><td>—</td><td>Included, one per student</td></tr>
+      <tr><th>Question editor</th><td>—</td><td>Included — add your own questions</td></tr>
+      <tr><th>Setup</th><td>Instant, by email code</td><td>Coordinated with your program</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="wrap prose">
+  <h2>Individual pilot — $20</h2>
+  <p>Pay once and get a pilot access code by email, then sign in and start. The pilot exists so students can use the full bank before their exam without committing to a subscription.</p>
+  <p><a class="btn btn-primary" href="/app/">Start the pilot</a></p>
+  <h2>Classroom license</h2>
+  <p>Built for programs that want the whole cohort practicing together: a code per student, class and school standings on the leaderboard, and an editor so instructors can add questions that match their syllabus.</p>
+  <p>Email <a href="mailto:{EMAIL}">{EMAIL}</a> with your program name and roughly how many students you have, and we will send terms.</p>
+  <h2>What we will not do</h2>
+  <p>No auto-renewing subscription, no upsell to a "premium" tier of the same questions, and no selling your data. If the pilot is not right for you, tell us.</p>
+</section>"""
+    schema = [breadcrumb_schema([("Home", "/"), ("Pricing", "/pricing")]),
+              {"@context": "https://schema.org", "@type": "Product", "name": "Paralegal Quest pilot access",
+               "description": "One-time pilot access to staged paralegal exam practice across eight practice areas.",
+               "offers": {"@type": "Offer", "price": "20.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock"}}]
+    return doc("pricing/", "Pricing — $20 Pilot Access and Classroom Licenses",
+               "Individual pilot access is $20, one time. Classroom licenses give paralegal programs student codes, school leaderboards and a question editor.",
+               body, schema=schema)
+
+
+def schools_page():
+    body = f"""{crumbs([("Home", "/"), ("For schools", None)])}
+<section class="wrap">
+  <p class="eyebrow">For paralegal programs</p>
+  <h1>Make practice the part students do not skip</h1>
+  <p class="lede">Paralegal Quest gives a cohort a shared game: staged cases, points, and a leaderboard where the program competes against other programs. Instructors get the codes and the question editor.</p>
+  <div class="hero-actions"><a class="btn btn-primary" href="mailto:{EMAIL}">Ask about a classroom license</a></div>
+</section>
+
+<section class="wrap">
+  <h2>What a classroom license includes</h2>
+  <div class="grid">
+    <div class="card"><h3>One code per student</h3><p>Issue a code to each student — no per-seat billing surprises, no student credit cards.</p></div>
+    <div class="card"><h3>School standings</h3><p>Individual, class and school leaderboards. Students see their program on the board, not just themselves.</p></div>
+    <div class="card"><h3>Question editor</h3><p>Add questions that match your syllabus, your state's rules, or the topics your cohort keeps missing.</p></div>
+    <div class="card"><h3>Eight practice areas</h3><p>Civil litigation, criminal, family, estate, consumer, court procedures, codes and rules, federal law.</p></div>
+  </div>
+</section>
+
+<section class="wrap prose">
+  <h2>How instructors use it</h2>
+  <ol>
+    <li><strong>Before a unit.</strong> Assign the matching practice area so students arrive already familiar with the vocabulary.</li>
+    <li><strong>During the term.</strong> Use the leaderboard as low-stakes accountability — a weekly standing, not a graded test.</li>
+    <li><strong>Before the exam.</strong> Assign every stage across all eight areas as a cumulative review.</li>
+    <li><strong>Between terms.</strong> Add your own questions to match changes in the syllabus or state rules.</li>
+  </ol>
+  <h2>Getting started</h2>
+  <p>Email <a href="mailto:{EMAIL}">{EMAIL}</a> with your program, the course this would support, and roughly how many students per term. We will send license terms and set up your codes.</p>
+  <div class="callout">Already using it in a class? Bulk question uploads are supported, so a whole unit's questions can go in at once.</div>
+</section>"""
+    return doc("for-schools/", "For Paralegal Programs — Classroom Licenses",
+               "Classroom licenses for paralegal programs: a code per student, class and school leaderboards, and a question editor for instructors.",
+               body, schema=[breadcrumb_schema([("Home", "/"), ("For schools", "/for-schools")])])
+
+
+def how_page():
+    body = f"""{crumbs([("Home", "/"), ("How it works", None)])}
+<section class="wrap">
+  <p class="eyebrow">How it works</p>
+  <h1>Study that behaves like a case file</h1>
+  <p class="lede">Paralegal Quest is a browser game. You pick a practice area, work through its stages, answer one question at a time, and collect points for your school.</p>
+</section>
+<section class="wrap">
+  <div class="steps">
+    <div class="step"><h3>Choose a practice area</h3><p>Eight areas, each mapped to the topics tested on paralegal certification exams and coursework.</p></div>
+    <div class="step"><h3>Enter the case</h3><p>Each area opens at intake and moves through filing, discovery, motions, trial and resolution.</p></div>
+    <div class="step"><h3>Answer in turn</h3><p>Multiple choice, one question per turn, with the explanation shown immediately after you commit.</p></div>
+    <div class="step"><h3>Score and compare</h3><p>Correct answers earn points. Individual, class and school leaderboards update as you play.</p></div>
+  </div>
+</section>
+<section class="wrap prose">
+  <h2>What "staged" actually means</h2>
+  <p>A stage is a phase of a matter. In criminal law the bank runs intake and initial charges, arraignment and bail, pretrial discovery, plea bargaining, trial, then sentencing. In estate law it runs planning, will execution, opening probate, administration, distribution, then closing. Questions inside a stage assume the context of that stage — so you are not answering in a vacuum, you are answering at the point in the file where the question would really come up.</p>
+  <h2>Points, and why they matter</h2>
+  <p>Points are the accountability layer. A study guide you read once is forgotten by Thursday; a leaderboard you are two places from the top of is not. Individual standings are for solo students, school standings for programs.</p>
+  <h2>What you need</h2>
+  <p>A modern browser on a laptop, tablet or phone. Nothing to install. Sign-in is by account, and pilot access is unlocked with a code sent after purchase.</p>
+  <div class="callout">Questions reflect general U.S. principles. Where rules vary by state, the explanation says so — always check your own jurisdiction.</div>
+</section>
+<section class="wrap"><div class="cta-band"><h2>See it for yourself</h2><p>Start with the free questions, then decide about the pilot.</p><a class="btn btn-primary" href="/free-practice-questions/">Try free questions</a></div></section>"""
+    return doc("how-it-works/", "How It Works — Staged Cases, Points, Leaderboards",
+               "How the game works: pick a practice area, work its stages from intake to resolution, answer one question at a time, and climb the school leaderboard.",
+               body, schema=[breadcrumb_schema([("Home", "/"), ("How it works", "/how-it-works")])])
+
+
+FAQS = [
+    ("Is Paralegal Quest a certification?", "No. It is a study tool. Completing practice questions does not certify you, and we are not affiliated with NALA, any state bar, or any certifying body."),
+    ("Which exam does it help with?", "It covers the topics that appear on the NALA-style certified paralegal knowledge and skills sections, plus the substantive areas in a typical paralegal program: civil litigation, criminal, family, estate, consumer, court procedures, codes and rules, and federal law."),
+    ("How much does it cost?", "Individual pilot access is $20, one time. Classroom licenses are arranged per program through " + EMAIL + ". There is no subscription."),
+    ("Do I need an account?", "Yes — an account keeps your progress and puts you on the leaderboard. Free practice questions on this site need no account."),
+    ("Does it work on a phone?", "Yes. It runs in a modern browser on a laptop, tablet or phone with nothing to install."),
+    ("Is the content state-specific?", "Questions reflect general U.S. principles, with disclaimers where state rules diverge — community property versus equitable distribution, probate thresholds, will formalities, and similar splits. Always verify against your own jurisdiction."),
+    ("Can instructors add their own questions?", "Yes. Classroom licenses include an editor, and bulk uploads are supported so a whole unit can be added at once."),
+    ("How do I get a classroom license?", "Email " + EMAIL + " with your program name, the course it supports, and roughly how many students you have per term."),
+]
+
+
+def faq_page():
+    items = "".join(
+        f'<h3>{q}</h3><p>{a}</p>' for q, a in FAQS
+    )
+    body = f"""{crumbs([("Home", "/"), ("FAQ", None)])}
+<section class="wrap">
+  <p class="eyebrow">FAQ</p>
+  <h1>Paralegal exam prep questions, answered</h1>
+  <p class="lede">The short version of everything students and instructors ask before starting.</p>
+</section>
+<section class="wrap prose">{items}
+  <p>Still stuck? Email <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
+</section>"""
+    schema = [breadcrumb_schema([("Home", "/"), ("FAQ", "/faq")]),
+              {"@context": "https://schema.org", "@type": "FAQPage",
+               "mainEntity": [{"@type": "Question", "name": q,
+                               "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQS]}]
+    return doc("faq/", "Paralegal Exam Prep FAQ — Cost, Content and Classroom Licenses",
+               "Answers to the common questions: what Paralegal Quest is, what it costs, which exam topics it covers, and how classroom licenses work.",
+               body, schema=schema)
+
+
+def notfound_page():
+    body = f"""<section class="wrap hero">
+  <p class="eyebrow">404</p>
+  <h1>That page is not in the file</h1>
+  <p class="lede">The link may be old, or the page may have moved. Here is where everything lives now.</p>
+  <div class="hero-actions">
+    <a class="btn btn-primary" href="/">Home</a>
+    <a class="btn btn-ghost" href="/practice-areas/">Practice areas</a>
+    <a class="btn btn-ghost" href="/free-practice-questions/">Free questions</a>
+  </div>
+</section>"""
+    return doc("404.html", "Page not found | Paralegal Quest",
+               "That page does not exist. Browse practice areas or free practice questions instead.",
+               body, noindex=True)
+
+
+# ---------------------------------------------------------------- output
+
+def write(path, content):
+    dest = OUT / path
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_text(content, encoding="utf-8")
+    return dest
+
+
+def main():
+    pages = [
+        ("", home_page()),
+        ("404.html", notfound_page()),
+        ("practice-areas/", areas_hub()),
+        ("free-practice-questions/", questions_hub()),
+        ("pricing/", pricing_page()),
+        ("for-schools/", schools_page()),
+        ("how-it-works/", how_page()),
+        ("faq/", faq_page()),
+    ]
+    for a in AREAS:
+        pages.append((f"practice-areas/{a['slug']}/", area_page(a)))
+    for g in GUIDES:
+        pages.append((f"free-practice-questions/{g['slug']}/", guide_page(g)))
+
+    (OUT / "assets").mkdir(parents=True, exist_ok=True)
+    (OUT / "assets" / "site.css").write_text(
+        (ROOT / "scripts" / "site.css").read_text(encoding="utf-8"), encoding="utf-8")
+
+    for path, content in pages:
+        write(slug_to_path(path), content)
+
+    # copy the pages that already exist at the domain root
+    for name in ("privacy-policy.html", "success.html"):
+        src = ROOT / "web" / name
+        if src.exists():
+            write(name, src.read_text(encoding="utf-8").replace(
+                '<meta name="viewport"', '<meta name="robots" content="noindex,follow"><meta name="viewport"', 1))
+
+    urls = [
+        ("", "1.0"), ("practice-areas/", "0.9"), ("free-practice-questions/", "0.9"),
+        ("pricing/", "0.8"), ("for-schools/", "0.8"), ("how-it-works/", "0.7"), ("faq/", "0.7"),
+    ]
+    urls += [(f"practice-areas/{a['slug']}/", "0.8") for a in AREAS]
+    urls += [(f"free-practice-questions/{g['slug']}/", "0.8") for g in GUIDES]
+    sitemap = ['<?xml version="1.0" encoding="UTF-8"?>',
+               '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    for path, prio in urls:
+        sitemap.append(f"  <url><loc>{SITE}/{path}</loc><lastmod>{TODAY}</lastmod><priority>{prio}</priority></url>")
+    sitemap.append("</urlset>")
+    write("sitemap.xml", "\n".join(sitemap) + "\n")
+
+    write("robots.txt", f"""# https://playparalegalquest.com
+User-agent: *
+Allow: /
+Disallow: /app/
+
+Sitemap: {SITE}/sitemap.xml
+""")
+
+    print(f"Wrote {len(pages)} pages to {OUT}")
+
+
+if __name__ == "__main__":
+    main()
