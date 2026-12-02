@@ -79,6 +79,7 @@ def doc(slug, title, desc, body, schema=None, og_type="website", noindex=False):
       <a href="/free-practice-questions/">Free questions</a>
       <a href="/pricing/">Pricing</a>
       <a href="/how-it-works/">How it works</a>
+      <a href="/blog/">Blog</a>
     </nav>
     <a class="btn btn-primary header-cta" href="/app/">Play free</a>
   </div>
@@ -109,6 +110,7 @@ def doc(slug, title, desc, body, schema=None, og_type="website", noindex=False):
           <li><a href="/pricing/">Pricing</a></li>
           <li><a href="/pricing/">Classroom licenses</a></li>
           <li><a href="/how-it-works/">How it works</a></li>
+          <li><a href="/blog/">Study guides</a></li>
           <li><a href="/faq/">FAQ</a></li>
           <li><a href="mailto:{EMAIL}">{EMAIL}</a></li>
         </ul>
@@ -992,6 +994,117 @@ def notfound_page():
                body, noindex=True)
 
 
+POSTS = [
+    {
+        "slug": "how-to-study-for-the-nala-cp-exam",
+        "title": "How to Study for the NALA CP Exam in Eight Weeks",
+        "h1": "How to study for the NALA CP exam in eight weeks",
+        "desc": "A week-by-week study plan for the NALA Certified Paralegal exam: what each exam tests, how to run a 45-minute session, and how to practise so it sticks.",
+        "date": "2026-12-02",
+        "lede": "The CP exam is two exams, not one — a multiple-choice knowledge paper and a written skills paper — and the people who fail usually did the same thing: read a lot, practised almost nothing. Eight weeks is enough if the practice is deliberate.",
+        "body": """
+<h2>First, know what you are sitting</h2>
+<p>NALA's Certified Paralegal exam has two parts, each three hours and each administered year-round:</p>
+<ul>
+  <li><strong>Knowledge exam</strong> — 120 multiple-choice questions across the substantive areas: the US legal system, civil litigation, criminal law and procedure, contracts, torts, real property, estates and family law, plus the rules and ethics that run through them. One hundred questions are scored; twenty are unscored pretests that look identical.</li>
+  <li><strong>Skills exam</strong> — written assignments worth 30 points, testing legal writing, legal research, ethics and the practical judgement that does not fit in a multiple-choice box.</li>
+</ul>
+<p>Check the current <a href="https://nala.org/about-the-cp-exam/">specifications on NALA's site</a> before you build a plan — they are revised periodically, and every study hour should point at the version you will actually sit.</p>
+
+<h2>The eight-week plan</h2>
+<p>Six substantive weeks, one skills week, one simulation week. Roughly 45 minutes a day, five days a week, plus a longer session at the weekend.</p>
+<table>
+  <thead><tr><th>Week</th><th>Focus</th><th>What you actually do</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>US legal system, sources of law, jurisdiction</td><td>Read the topic once, then answer 60 questions on it. Log every miss by topic.</td></tr>
+    <tr><td>2</td><td>Civil litigation through trial</td><td>Same cycle, plus write out the stage sequence from memory each morning.</td></tr>
+    <tr><td>3</td><td>Criminal law and procedure</td><td>Questions first, reading second. The misses tell you what to read.</td></tr>
+    <tr><td>4</td><td>Contracts and torts</td><td>Two short sessions a day rather than one long one — these are vocabulary-heavy.</td></tr>
+    <tr><td>5</td><td>Real property, estates, family</td><td>Same, plus a weekly re-test of weeks 1&ndash;4 (20 questions, no notes).</td></tr>
+    <tr><td>6</td><td>Rules, ethics and the codes</td><td>Learn where the rule lives: U.S. Code, C.F.R., FRCP, FRE, your state's adopted rules.</td></tr>
+    <tr><td>7</td><td>Skills: legal writing and research</td><td>Two full written answers under time. Have someone read them, or read them a day later with fresh eyes.</td></tr>
+    <tr><td>8</td><td>Simulation and repair</td><td>Two timed halves of the knowledge exam, then spend the rest of the week only on what you missed.</td></tr>
+  </tbody>
+</table>
+
+<h2>What a 45-minute session should look like</h2>
+<ol>
+  <li><strong>Ten minutes of retrieval.</strong> No notes. Write down what you remember about yesterday's topic, then check it.</li>
+  <li><strong>Twenty-five minutes of questions.</strong> Answer before looking. Every explanation gets read, including the ones you got right.</li>
+  <li><strong>Ten minutes of logging.</strong> One line per miss: the topic, and the rule you got wrong. That log is the syllabus for week eight.</li>
+</ol>
+<p>Reading feels like progress and is the easiest way to waste eight weeks. Retrieval — answering, then checking — is the part that moves the score.</p>
+
+<h2>The four traps</h2>
+<ul>
+  <li><strong>Studying the material you already know.</strong> It is comfortable and it is worthless. Your miss log should decide what you revise, not your mood.</li>
+  <li><strong>Skipping the skills exam.</strong> Thirty points, and a lot of candidates treat it as an afterthought until week seven.</li>
+  <li><strong>Learning rules without their subdivisions.</strong> Most exam questions turn on the exception inside the subsection.</li>
+  <li><strong>Never simulating.</strong> Three hours of sustained concentration is a skill in itself. Sit two full timed papers before the real one.</li>
+</ul>
+
+<h2>Where practice fits</h2>
+<p>Free sample questions for each practice area, with written explanations, are <a href="/free-practice-questions/">here</a> — hearsay, jurisdiction and burden of proof are the three that repay the most attention. The <a href="/practice-areas/">practice-area pages</a> cover what each section tests and what students get wrong most often.</p>
+<p>If you want the staged version — questions in the order a real case moves, scored, with a leaderboard to hold you to the schedule — that is what <a href="/pricing/">Paralegal Quest</a> is for.</p>
+
+<h2>Questions people ask</h2>
+<h3>Is eight weeks enough?</h3>
+<p>For most candidates studying consistently, yes. The variable is not hours, it is whether the hours involve retrieval. Eight weeks of reading is worth less than four weeks of answering and reviewing.</p>
+<h3>Should I take the knowledge and skills exams together?</h3>
+<p>They are separate exams and can be scheduled separately. Check the current rules with NALA, then pick the order that matches how you study — many candidates take the knowledge exam first while the substantive material is fresh.</p>
+<h3>What score do I need?</h3>
+<p>Passing standards are set by NALA and change with the specifications. Read the current handbook rather than relying on a number from a forum post.</p>
+""",
+    },
+]
+
+
+def blog_index():
+    items = "".join(
+        f'<div class="card"><h3><a href="/blog/{p["slug"]}/">{p["title"]}</a></h3>'
+        f'<p>{p["desc"]}</p><p class="more">→ Read</p></div>'
+        for p in POSTS
+    )
+    body = f"""{crumbs([("Home", "/"), ("Blog", None)])}
+<section class="wrap">
+  <p class="eyebrow">Study guides</p>
+  <h1>Paralegal exam study guides</h1>
+  <p class="lede">Longer pieces on how to actually prepare — study plans, exam structure, and the topics students lose the most points on.</p>
+</section>
+<section class="wrap"><div class="grid">{items}</div></section>"""
+    return doc("blog/", "Paralegal Exam Study Guides | Paralegal Quest",
+               "Study guides for the paralegal certification exam: week-by-week plans, exam structure and the topics that cost the most points.",
+               body, schema=[breadcrumb_schema([("Home", "/"), ("Blog", "/blog/")])])
+
+
+def blog_post(p):
+    faqs = []
+    schema = [
+        {"@context": "https://schema.org", "@type": "Article",
+         "headline": p["title"], "datePublished": p["date"], "dateModified": p["date"],
+         "author": {"@type": "Organization", "name": "Paralegal Quest"},
+         "publisher": {"@type": "Organization", "name": "Paralegal Quest",
+                       "logo": {"@type": "ImageObject", "url": f"{SITE}/icons/Icon-512.png"}},
+         "mainEntityOfPage": f"{SITE}/blog/{p['slug']}/"},
+        breadcrumb_schema([("Home", "/"), ("Blog", "/blog/"), (p["title"], f"/blog/{p['slug']}/")]),
+    ]
+    body = f"""{crumbs([("Home", "/"), ("Blog", "/blog/"), (p["title"], None)])}
+<section class="wrap">
+  <p class="eyebrow">Study guide</p>
+  <h1>{p["h1"]}</h1>
+  <p class="lede">{p["lede"]}</p>
+</section>
+<section class="wrap"><div class="prose">{p["body"]}</div></section>
+<section class="wrap">
+  <div class="cta-band">
+    <h2>Practise, don't just read</h2>
+    <p>Free questions with explanations, or the staged game across all eight areas for $20.</p>
+    <a class="btn btn-primary" href="/free-practice-questions/">Try free questions</a>
+  </div>
+</section>"""
+    return doc(f"blog/{p['slug']}/", f"{p['title']} | Paralegal Quest", p["desc"], body, schema=schema, og_type="article")
+
+
 # ---------------------------------------------------------------- output
 
 def write(path, content):
@@ -1010,11 +1123,14 @@ def main():
         ("pricing/", pricing_page()),
         ("how-it-works/", how_page()),
         ("faq/", faq_page()),
+        ("blog/", blog_index()),
     ]
     for a in AREAS:
         pages.append((f"practice-areas/{a['slug']}/", area_page(a)))
     for g in GUIDES:
         pages.append((f"free-practice-questions/{g['slug']}/", guide_page(g)))
+    for post in POSTS:
+        pages.append((f"blog/{post['slug']}/", blog_post(post)))
 
     (OUT / "assets").mkdir(parents=True, exist_ok=True)
     (OUT / "assets" / "site.css").write_text(
@@ -1032,10 +1148,11 @@ def main():
 
     urls = [
         ("", "1.0"), ("practice-areas/", "0.9"), ("free-practice-questions/", "0.9"),
-        ("pricing/", "0.8"), ("how-it-works/", "0.7"), ("faq/", "0.7"),
+        ("pricing/", "0.8"), ("how-it-works/", "0.7"), ("faq/", "0.7"), ("blog/", "0.7"),
     ]
     urls += [(f"practice-areas/{a['slug']}/", "0.8") for a in AREAS]
     urls += [(f"free-practice-questions/{g['slug']}/", "0.8") for g in GUIDES]
+    urls += [(f"blog/{p['slug']}/", "0.7") for p in POSTS]
     sitemap = ['<?xml version="1.0" encoding="UTF-8"?>',
                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for path, prio in urls:
