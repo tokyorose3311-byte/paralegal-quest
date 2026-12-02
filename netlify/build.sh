@@ -21,18 +21,25 @@
 set -euo pipefail
 
 FLUTTER_VERSION="3.35.4"
-FLUTTER_DIR="$HOME/flutter-sdk"
+FLUTTER_DIR="${HOME}/.cache/flutter-sdk"
 ARCHIVE_URL="https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_${FLUTTER_VERSION}-stable.tar.xz"
 
 if [ ! -x "$FLUTTER_DIR/bin/flutter" ]; then
   echo "==> Downloading Flutter $FLUTTER_VERSION SDK..."
-  mkdir -p "$FLUTTER_DIR"
-  curl -fsSL "$ARCHIVE_URL" -o /tmp/flutter_sdk.tar.xz
-  tar -xJf /tmp/flutter_sdk.tar.xz -C "$(dirname "$FLUTTER_DIR")"
-  mv "$(dirname "$FLUTTER_DIR")/flutter" "$FLUTTER_DIR" 2>/dev/null || true
-  rm -f /tmp/flutter_sdk.tar.xz
+  # Extract to /tmp and move into place. Do NOT create $FLUTTER_DIR first:
+  # `mv /tmp/flutter "$FLUTTER_DIR"` would then nest it as $FLUTTER_DIR/flutter
+  # and $FLUTTER_DIR/bin/flutter would never exist (that broke the 2026-12-02 build).
+  rm -rf "$FLUTTER_DIR" /tmp/flutter
+  mkdir -p "$(dirname "$FLUTTER_DIR")"
+  curl -fsSL "$ARCHIVE_URL" | tar -xJ -C /tmp
+  mv /tmp/flutter "$FLUTTER_DIR"
 else
   echo "==> Using cached Flutter SDK at $FLUTTER_DIR"
+fi
+
+if [ ! -x "$FLUTTER_DIR/bin/flutter" ]; then
+  echo "ERROR: Flutter SDK did not install to $FLUTTER_DIR" >&2
+  exit 1
 fi
 
 export PATH="$FLUTTER_DIR/bin:$PATH"
