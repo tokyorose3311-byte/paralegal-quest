@@ -1056,6 +1056,64 @@ POSTS = [
 <p>Passing standards are set by NALA and change with the specifications. Read the current handbook rather than relying on a number from a forum post.</p>
 """,
     },
+    {
+        "slug": "what-is-on-the-cp-exam",
+        "title": "What Is Actually on the CP Exam, Section by Section",
+        "h1": "What is actually on the CP exam, section by section",
+        "desc": "The CP exam's 10 knowledge domains and 5 skills sections with their point weights, from NALA's 2024 specifications, and what the weights mean for your study time.",
+        "date": "2026-12-04",
+        "lede": "Most study plans are built on how a subject feels, not on how much it is worth. The exam publishes its weights. Laid out side by side, they tell you where the points are and where you are probably over-studying.",
+        "body": """
+<h2>Two papers, 130 points</h2>
+<p>The Certified Paralegal exam has a knowledge portion worth 100 points and a skills portion worth 30. They test different things: the knowledge paper asks whether you know the rule, the skills paper asks whether you can work with it. Both are three hours.</p>
+<p>Everything below is from NALA's 2024 specifications. Weights are revised periodically, usually after a job analysis study, so check the current document before you rely on any number here.</p>
+
+<h2>Knowledge exam: where the 100 points sit</h2>
+<table>
+  <thead><tr><th>Section</th><th>Points</th><th>Subtopics</th></tr></thead>
+  <tbody>
+    <tr><td>United States Legal System</td><td>15</td><td>Sources of law, judicial system, remedies, administrative law</td></tr>
+    <tr><td>Civil Litigation</td><td>15</td><td>Jurisdiction, FRCP and evidence, alternative dispute resolution</td></tr>
+    <tr><td>Professional and Ethical Responsibility</td><td>12</td><td>ABA Model Rules, unauthorised practice of law</td></tr>
+    <tr><td>Contracts</td><td>10</td><td>Formation, rights and duties; enforcement and defences</td></tr>
+    <tr><td>Corporate and Commercial Law</td><td>10</td><td>Business organisations; rights and responsibilities</td></tr>
+    <tr><td>Torts</td><td>10</td><td>Negligence and strict liability</td></tr>
+    <tr><td>Real Estate and Property</td><td>8</td><td>Property rights, ownership, transactions</td></tr>
+    <tr><td>Criminal Law and Procedure</td><td>7</td><td>Substantive and procedural</td></tr>
+    <tr><td>Estate Planning and Probate</td><td>7</td><td>Estates, trusts and wills</td></tr>
+    <tr><td>Debtor/Creditor and Bankruptcy</td><td>6</td><td>Collection, bankruptcy basics</td></tr>
+  </tbody>
+</table>
+
+<h2>Skills exam: the 30 points</h2>
+<table>
+  <thead><tr><th>Section</th><th>Points</th><th>What is measured</th></tr></thead>
+  <tbody>
+    <tr><td>Legal Writing</td><td>10</td><td>Composition (7), mechanics (3)</td></tr>
+    <tr><td>Critical Thinking</td><td>20</td><td>Relevant facts (4), issue spotting (7), analysis of facts and rules (7), drawing conclusions (2)</td></tr>
+  </tbody>
+</table>
+
+<h2>What the weights tell you</h2>
+<p>Three sections carry 42 of the 100 knowledge points: the legal system, civil litigation and ethics. If you have two weeks and a weak foundation, that is where they should go, and the ethics section is the cheapest of the three because it is finite. Twelve points rest on a fixed set of rules rather than a sprawling body of doctrine.</p>
+<p>Criminal law is 7 points. It is the section most candidates over-prepare, because it is the one they find interesting. Contracts, corporate and torts add up to 30 between them, so they are not optional, but none of them rewards depth the way civil litigation does.</p>
+<p>The skills paper is the one people leave until week seven. Twenty of its 30 points are critical thinking, not writing polish. Mechanics are worth 3 points in total, which means a well-organised answer with a couple of comma errors beats a beautifully punctuated answer that misses the issue.</p>
+
+<h2>How the knowledge paper is built</h2>
+<p>One hundred and twenty multiple-choice questions in three hours, of which 100 are scored and 20 are unscored pretest items that look identical on the screen. You cannot tell which is which, so answer every question as though it counts. That is roughly 90 seconds a question, which is enough to read carefully and not enough to deliberate.</p>
+
+<h2>Studying to the weights</h2>
+<p>The <a href="/practice-areas/">practice-area pages</a> are organised the same way as the sections above, so you can work them in order of points rather than in order of comfort. If you want to see the format first, the <a href="/free-practice-questions/">free questions</a> cover hearsay, jurisdiction and burden of proof with written explanations, and those three topics reach into the legal system, civil litigation and evidence sections at once.</p>
+
+<h2>Questions people ask</h2>
+<h3>Do I need both papers to pass?</h3>
+<p>They are separate exams with separate scores, and the passing standard is set by NALA. Check the current handbook for how the two interact rather than relying on what someone told you at a study group.</p>
+<h3>Is the skills exam harder?</h3>
+<p>It is harder to cram. You cannot recognise your way through a written answer, and 20 of its 30 points reward analysis rather than recall. Two timed practice answers are worth more than a week of reading about legal writing.</p>
+<h3>How current are these weights?</h3>
+<p>These are the 2024 specifications. NALA revises them after periodic job analysis studies, so confirm against the published document for the year you sit.</p>
+""",
+    },
 ]
 
 
