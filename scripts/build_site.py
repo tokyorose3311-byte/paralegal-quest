@@ -1099,7 +1099,7 @@ POSTS = [
 
 <h2>What the weights tell you</h2>
 <p>Three sections carry 42 of the 100 knowledge points: the legal system, civil litigation and ethics. If you have two weeks and a weak foundation, that is where they should go, and the ethics section is the cheapest of the three because it is finite. Twelve points rest on a fixed set of rules rather than a sprawling body of doctrine.</p>
-<p>Criminal law is 7 points. It is the section most candidates over-prepare, because it is the one they find interesting. Contracts, corporate and torts add up to 30 between them, so they are not optional, but none of them rewards depth the way civil litigation does.</p>
+<p>Criminal law is 7 points. It matters, and any program teaching it will spend real time there, but if you are deciding where extra study hours go after the big three, the 15-point sections pay better per hour. Contracts, corporate and torts add up to 30 between them, so they are not optional either, though none rewards depth the way civil litigation does.</p>
 <p>The skills paper is the one people leave until week seven. Twenty of its 30 points are critical thinking, not writing polish. Mechanics are worth 3 points in total, which means a well-organised answer with a couple of comma errors beats a beautifully punctuated answer that misses the issue.</p>
 
 <h2>How the knowledge paper is built</h2>
