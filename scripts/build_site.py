@@ -908,7 +908,10 @@ def pricing_page():
     schema = [breadcrumb_schema([("Home", "/"), ("Pricing", "/pricing")]),
               {"@context": "https://schema.org", "@type": "Product", "name": "Paralegal Quest pilot access",
                "description": "One-time pilot access to staged paralegal exam practice across eight practice areas.",
-               "offers": {"@type": "Offer", "price": "20.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock"}}]
+               "image": [f"{SITE}/icons/Icon-512.png"],
+               "brand": {"@type": "Brand", "name": "Paralegal Quest"},
+               "offers": {"@type": "Offer", "price": "20.00", "priceCurrency": "USD",
+                          "availability": "https://schema.org/InStock", "url": f"{SITE}/pricing/"}}]
     return doc("pricing/", "Pricing — $20 Pilot Access and Classroom Licenses",
                "Individual pilot access is $20, one time. Classroom licenses give paralegal programs student codes, school leaderboards and a question editor.",
                body, schema=schema)
