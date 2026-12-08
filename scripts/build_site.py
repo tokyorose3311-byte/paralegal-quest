@@ -1007,7 +1007,7 @@ POSTS = [
         "lede": "The CP exam is two exams, not one — a multiple-choice knowledge paper and a written skills paper — and the people who fail usually did the same thing: read a lot, practised almost nothing. Eight weeks is enough if the practice is deliberate.",
         "body": """
 <h2>First, know what you are sitting</h2>
-<p>NALA's Certified Paralegal exam has two parts, each three hours and each administered year-round:</p>
+<p>NALA's Certified Paralegal exam has two parts. The knowledge exam is three hours of multiple choice, administered year-round. The skills exam is two hours of writing, offered in February, April, July and October, and you must pass the knowledge paper before you can sit it:</p>
 <ul>
   <li><strong>Knowledge exam</strong> — 120 multiple-choice questions across the substantive areas: the US legal system, civil litigation, criminal law and procedure, contracts, torts, real property, estates and family law, plus the rules and ethics that run through them. One hundred questions are scored; twenty are unscored pretests that look identical.</li>
   <li><strong>Skills exam</strong> — written assignments worth 30 points, testing legal writing, legal research, ethics and the practical judgement that does not fit in a multiple-choice box.</li>
@@ -1068,7 +1068,7 @@ POSTS = [
         "lede": "Most study plans are built on how a subject feels, not on how much it is worth. The exam publishes its weights. Laid out side by side, they tell you where the points are and where you are probably over-studying.",
         "body": """
 <h2>Two papers, 130 points</h2>
-<p>The Certified Paralegal exam has a knowledge portion worth 100 points and a skills portion worth 30. They test different things: the knowledge paper asks whether you know the rule, the skills paper asks whether you can work with it. Both are three hours.</p>
+<p>The Certified Paralegal exam has a knowledge portion worth 100 points and a skills portion worth 30. They test different things: the knowledge paper asks whether you know the rule, the skills paper asks whether you can work with it. Three hours of multiple choice for the first, two hours of writing for the second, and you have to pass the knowledge paper before the skills paper is even open to you.</p>
 <p>Everything below is from NALA's 2024 specifications. Weights are revised periodically, usually after a job analysis study, so check the current document before you rely on any number here.</p>
 
 <h2>Knowledge exam: where the 100 points sit</h2>
@@ -1115,6 +1115,61 @@ POSTS = [
 <p>It is harder to cram. You cannot recognise your way through a written answer, and 20 of its 30 points reward analysis rather than recall. Two timed practice answers are worth more than a week of reading about legal writing.</p>
 <h3>How current are these weights?</h3>
 <p>These are the 2024 specifications. NALA revises them after periodic job analysis studies, so confirm against the published document for the year you sit.</p>
+""",
+    },
+    {
+        "slug": "skills-exam-legal-writing",
+        "title": "How to Answer the Skills Exam's Legal Writing Prompt",
+        "h1": "How to answer the skills exam's legal writing prompt",
+        "desc": "The CP skills exam is two hours of writing, graded on four specific things. What the graders reward, the order to work in, and the mistakes that cost the most points.",
+        "date": "2026-12-08",
+        "lede": "The skills exam is two hours, one written answer, offered four times a year. It is also the paper candidates prepare for last, and the one where the grading is most literal: NALA publishes the four things it scores, so there is no mystery to aim at.",
+        "body": """
+<h2>What you are actually being scored on</h2>
+<p>NALA's own description of the skills exam lists four graded abilities:</p>
+<ol>
+  <li>Identify which facts are relevant and state them concisely and accurately.</li>
+  <li>Identify the threshold or main issue and any secondary issues.</li>
+  <li>Identify the relevant legal authority and apply it to the facts.</li>
+  <li>Draw persuasive, logical conclusions.</li>
+</ol>
+<p>Read that list again and notice what is missing: there is no credit for length, for how much law you can recite, or for how impressive the document looks. Every point is attached to a judgement about relevance.</p>
+
+<h2>The weights, so you know where the points are</h2>
+<p>The skills paper is worth 30 points. Twenty of them sit under critical thinking: four for identifying the relevant facts, seven for issue spotting, seven for analysing facts against rules, two for the conclusion. The other ten are legal writing, split seven for composition and three for mechanics.</p>
+<p>That split is the most useful thing on the page. Mechanics are worth three points in total. If you spend the last half hour of a two-hour exam polishing commas, you have spent it on three points while the twenty sit untouched.</p>
+
+<h2>How to use two hours</h2>
+<p>Two hours is not much for a written answer, so decide the shape before you start writing.</p>
+<ul>
+  <li><strong>First fifteen minutes: read and plan.</strong> Identify the main issue and the secondary ones. Write them in order. Find the authority you will use. Do not start drafting yet.</li>
+  <li><strong>Next seventy minutes: write the analysis first.</strong> Not the facts section, not the introduction. The analysis is where seven points live, and it is the part people run out of time for.</li>
+  <li><strong>Last thirty-five minutes: facts, conclusion, then mechanics.</strong> Facts stated concisely, conclusion stated plainly, and only then a read-through.</li>
+</ul>
+<p>If you over-run on the analysis, you still have a document with the graded core in it. If you write the facts beautifully and run out of time before the analysis, you have written an expensive summary.</p>
+
+<h2>The four failures that cost the most</h2>
+<h3>1. Writing a summary of the facts instead of using them</h3>
+<p>Stating facts earns up to four points. Applying them earns seven. The difference is whether each fact is attached to an element of the rule, in a sentence that says so. "The client signed on 3 March" is a fact. "The client signed on 3 March, which satisfies the writing requirement in the statute" is analysis.</p>
+<h3>2. Naming one issue</h3>
+<p>The prompt usually carries a main issue and at least one secondary issue. A candidate who spots the main one and stops leaves marks on the table. Name every issue you can see, even the ones you then dismiss in a sentence.</p>
+<h3>3. Reciting law without applying it</h3>
+<p>A paragraph of rule statement with no facts attached reads as knowledge, not skill. The graders are looking for the sentence where the rule meets this client's situation.</p>
+<h3>4. Ignoring the document the prompt asked for</h3>
+<p>If it asks for a memorandum, write a memorandum. If it asks for a letter to a client, write a letter and drop the citations. Composition is seven points and part of it is following the instruction you were given.</p>
+
+<h2>Practice that actually transfers</h2>
+<p>Write two full answers under time before exam day, and read them a day later as though someone else had written them. The gap between what you meant and what is on the page is the thing you are training.</p>
+<p>If you can find someone to read them, ask one question: <em>can you point to the sentence where the rule is applied to a fact?</em> If they cannot, that is your next draft.</p>
+<p>The knowledge side of the exam is covered across the <a href="/practice-areas/">eight practice areas</a>, and the <a href="/free-practice-questions/">free questions</a> are a quick way to see where your recall is thin before you start writing about it.</p>
+
+<h2>Questions people ask</h2>
+<h3>How often can I take the skills exam?</h3>
+<p>It is offered in February, April, July and October, and you must have passed the knowledge exam first.</p>
+<h3>Can I use the same answer structure for any prompt?</h3>
+<p>Mostly. Issue, rule, application, conclusion works for a memorandum and for an exam answer. A client letter needs the same reasoning in plainer words and without the citations.</p>
+<h3>How much law do I need to cite?</h3>
+<p>Enough relevant authority to answer the question, applied correctly. More citation is not more marks; the grading criteria reward application, not volume.</p>
 """,
     },
 ]
