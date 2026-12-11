@@ -1172,6 +1172,55 @@ POSTS = [
 <p>Enough relevant authority to answer the question, applied correctly. More citation is not more marks; the grading criteria reward application, not volume.</p>
 """,
     },
+    {
+        "slug": "state-rules-that-trip-up-candidates",
+        "title": "State Rules That Trip Up CP Exam Candidates",
+        "h1": "State rules that trip up CP exam candidates",
+        "desc": "Where state law diverges from the general rule, why answering from your own state's law costs marks on the CP exam, and how to tell which rule a question is testing.",
+        "date": "2026-12-11",
+        "lede": "Most candidates lose more marks to their own state than to anything they never studied. The exam is written to the general rule, and a paralegal who works in a state with a different one will confidently pick the wrong answer.",
+        "body": """
+<h2>The exam is not testing your state</h2>
+<p>NALA's specification is national. Questions are written to the prevailing rule across US jurisdictions, with the federal rules where they apply. That is why a question can ask about a topic where your office does something entirely different and still have one correct answer.</p>
+<p>The trap is not ignorance. It is fluency: you know how your state handles it, you have done it that way a hundred times, and the answer that feels wrong is the right one.</p>
+
+<h2>Where the divergence bites hardest</h2>
+<h3>Marital property</h3>
+<p>Nine states are community property jurisdictions: Arizona, California, Idaho, Louisiana, Nevada, New Mexico, Texas, Washington and Wisconsin. Everywhere else uses equitable distribution. A question about how a divorce divides property is testing one of those two systems, and if you work in Texas, the instinctive answer is the minority one nationally.</p>
+<h3>Wills and probate</h3>
+<p>Witness requirements, self-proving affidavits, whether a holographic will is valid, and the threshold below which an estate can skip formal probate are all state decisions. A question about a will signed with one witness has a different answer in different states, so the exam asks the general requirement rather than the exception.</p>
+<h3>Civil procedure</h3>
+<p>Service requirements, response deadlines and the mechanics of e-filing vary by court. Where the exam asks about procedure it is usually testing the federal rule, and the federal numbers are the ones to know.</p>
+<h3>Consumer and debtor law</h3>
+<p>State consumer protection statutes add remedies on top of the federal ones, and exemption amounts in bankruptcy are state-specific. The exam tends to test the federal framework, which is the part that applies everywhere.</p>
+<h3>Landlord and tenant</h3>
+<p>Notice periods, security deposit deadlines and habitability remedies are almost entirely state law. This is one of the subjects where candidates most often answer from local practice.</p>
+
+<h2>How to tell which rule a question wants</h2>
+<p>Three signals, in order:</p>
+<ol>
+  <li><strong>The question names a source.</strong> If it says "under the Federal Rules" or cites a statute, that is the rule being tested, whatever your state does.</li>
+  <li><strong>The question sounds generic.</strong> No jurisdiction named, no local detail, just facts and a question. That is the general rule.</li>
+  <li><strong>The options include your state's answer.</strong> This is deliberate more often than candidates think. If an option matches exactly what your office would do and another matches the majority rule, the exam is checking whether you know the difference.</li>
+</ol>
+
+<h2>What to do with your own state's rules</h2>
+<p>Keep them, but keep them separate. Build a one-page list of the places your state departs from the general rule, and use it at work where it belongs. For the exam, learn the majority rule and treat your state's version as a deliberate exception you have to switch off.</p>
+<p>That list is also useful in the other direction. Once you know where your state differs, you stop being surprised by questions that seem to have two right answers.</p>
+
+<h2>Practising the distinction</h2>
+<p>The <a href="/practice-areas/">practice-area pages</a> note where state variation matters as it comes up, and the <a href="/free-practice-questions/">free questions</a> include several where the majority rule and the Texas rule are different answers to the same facts.</p>
+<p>If you want the timed, staged version with points and explanations, that is what <a href="/pricing/">Paralegal Quest</a> is for.</p>
+
+<h2>Questions people ask</h2>
+<h3>Should I answer with the federal rule if the question doesn't specify?</h3>
+<p>Usually yes, because the federal rule is the common denominator and the specification is national. If a question clearly turns on a state variation, the answer will turn on the majority position.</p>
+<h3>Will my state's rules ever be the right answer?</h3>
+<p>Only when the question says so. Otherwise treat them as context, not as the key.</p>
+<h3>Is it worth learning all nine community property states?</h3>
+<p>Worth recognising the list. It comes up in property and family questions, and knowing which system a state uses is faster than reasoning it out.</p>
+""",
+    },
 ]
 
 
