@@ -1243,6 +1243,80 @@ POSTS = [
 <p>Worth recognising the list. It comes up in property and family questions, and knowing which system a state uses is faster than reasoning it out.</p>
 """,
     },
+    {
+        "slug": "study-calendar-around-a-full-time-job",
+        "title": "CP Exam Study Calendar for a Full-Time Job",
+        "h1": "Building a CP exam study calendar around a full-time job",
+        "desc": "A realistic calendar for the CP exam when you work full time: the three weekly anchors, spending time by point value, and the rule for a lost week.",
+        "date": "2026-12-15",
+        "lede": "A study calendar fails for one of two reasons: it assumes hours you do not have, or it spreads those hours evenly across topics that are not worth the same. Fix the weighting and the anchors, and a working week stops being the obstacle.",
+        "body": """
+<h2>Start from the exam date, not the reading list</h2>
+<p>Most calendars are built the wrong way round: a list of chapters, then whatever time survives the week. Build it from the exam instead, because one rule decides the whole plan. The knowledge exam runs year-round, but the skills exam is offered only in February, April, July and October, and you have to pass the knowledge paper before you can sit it.</p>
+<p>That sequencing catches people who study well. Pass the knowledge exam in March and the next skills window is April, which is fine. Pass it in May and you are waiting until July whether you are ready or not. If the skills paper is the part you fear, work the calendar so the knowledge exam lands three to six weeks before a skills window, and leave those weeks for writing practice.</p>
+
+<h2>Spend the hours by point value</h2>
+<p>The knowledge exam is 100 scored points spread across ten domains, and the spread is not close to even. A calendar that gives every chapter the same attention is quietly wasting the hours on the cheap ones.</p>
+<table>
+  <thead><tr><th>Domain</th><th>Points</th><th>Share of study time</th></tr></thead>
+  <tbody>
+    <tr><td>United States Legal System</td><td>15</td><td>15%</td></tr>
+    <tr><td>Civil Litigation</td><td>15</td><td>15%</td></tr>
+    <tr><td>Professional and Ethical Responsibility</td><td>12</td><td>12%</td></tr>
+    <tr><td>Contracts</td><td>10</td><td>10%</td></tr>
+    <tr><td>Corporate and Commercial Law</td><td>10</td><td>10%</td></tr>
+    <tr><td>Torts</td><td>10</td><td>10%</td></tr>
+    <tr><td>Real Estate</td><td>8</td><td>8%</td></tr>
+    <tr><td>Criminal Law and Procedure</td><td>7</td><td>7%</td></tr>
+    <tr><td>Estates and Probate</td><td>7</td><td>7%</td></tr>
+    <tr><td>Debtor and Creditor</td><td>6</td><td>6%</td></tr>
+  </tbody>
+</table>
+<p>Read as time, that means legal system and civil litigation together are worth more than the last four domains combined. Check the current <a href="https://nala.org/about-the-cp-exam/">NALA specifications</a> before you commit to the numbers, since they are revised periodically, but the shape of the imbalance is stable.</p>
+
+<h2>Three anchors a week</h2>
+<p>Seven days of good intentions collapses the first week something goes wrong at work. Three fixed blocks survive: two weekday blocks of about 30 minutes, and one weekend block of 90 minutes. That is three and a half hours a week, which over twelve weeks is around 40 hours. For most working candidates that is not enough on its own, so plan a fourth block for the last three weeks rather than pretending it will appear.</p>
+<ul>
+  <li><strong>Weekday block, 30 minutes</strong> — 25 questions in one domain, then five minutes writing down what you missed and why. No reading first.</li>
+  <li><strong>Second weekday block, 30 minutes</strong> — the same domain or the one before it, questions only. Two exposures beat one long session.</li>
+  <li><strong>Weekend block, 90 minutes</strong> — one domain done properly, then a 20-question re-test of earlier material with no notes. That re-test is the part people skip and the part that stops week two evaporating by week six.</li>
+</ul>
+
+<h2>The recovery rule for a lost week</h2>
+<p>Every calendar meets a week that disappears. The wrong response is to shift the exam date, and the second wrong response is to double up the following week and fail at that too. Use one rule instead: <strong>a lost week costs you the reading, never the questions.</strong> Skip the new topic, keep the retrieval, and let the calendar go one domain short. You will meet that domain in the weekend re-tests anyway, and a domain learned from its own questions is not lost.</p>
+<p>If the lost time is longer than a week, move one domain rather than all of them: the two smallest, debtor and creditor at 6 points and estates at 7, are the ones to compress.</p>
+
+<h2>A ten-week calendar</h2>
+<p>Ten weeks works if the four heaviest domains get a week each and the rest share the remaining weeks in pairs.</p>
+<table>
+  <thead><tr><th>Week</th><th>Weekday questions</th><th>Weekend block</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>Legal system: sources of law, court structure</td><td>Legal system, plus 20 cumulative questions</td></tr>
+    <tr><td>2</td><td>Civil litigation: pleadings and discovery</td><td>Civil litigation, timed 25-question set</td></tr>
+    <tr><td>3</td><td>Civil litigation: trial, evidence, appeals</td><td>Re-test weeks 1&ndash;2, no notes</td></tr>
+    <tr><td>4</td><td>Ethics: the Model Rules and unauthorised practice</td><td>Ethics, plus a written ethics scenario</td></tr>
+    <tr><td>5</td><td>Contracts and torts, alternating days</td><td>Contracts, timed set</td></tr>
+    <tr><td>6</td><td>Torts, then corporate law</td><td>Torts and corporate, 40 mixed questions</td></tr>
+    <tr><td>7</td><td>Real estate and estates</td><td>Re-test weeks 1&ndash;6</td></tr>
+    <tr><td>8</td><td>Criminal law and debtor&ndash;creditor</td><td>Full 50-question mixed set, timed</td></tr>
+    <tr><td>9</td><td>Your miss log only</td><td>A full half-exam, timed, no notes</td></tr>
+    <tr><td>10</td><td>Your miss log only</td><td>Second half-exam, then repair only what you miss</td></tr>
+  </tbody>
+</table>
+
+<h2>Where the skills paper fits</h2>
+<p>If your date allows it, give the skills paper two of these weeks rather than bolting it on. Its 30 points are two-thirds critical thinking and one-third legal writing, and inside legal writing, mechanics are worth 3 points against composition's 7. A candidate who spends the final fortnight polishing commas has spent the most expensive possible time on the cheapest possible marks. Practise spotting facts and issues in a fact pattern, and write two full answers under time so the shape is automatic.</p>
+
+<h2>Questions people ask</h2>
+<h3>Can I sit the skills exam first?</h3>
+<p>No. You must pass the knowledge paper before the skills exam, and the skills paper is offered only in February, April, July and October.</p>
+<h3>Should I study every domain for the same number of hours?</h3>
+<p>No. Fifteen points is worth more than twice seven, so the calendar should reflect the specification rather than the order of the textbook.</p>
+<h3>What if work gets busy for a whole month, not a week?</h3>
+<p>Compress, do not extend. Move debtor and creditor and estates into the busy weeks, keep the weekend re-test, and protect the two 15-point domains.</p>
+<p>The <a href="/practice-areas/">practice-area pages</a> each carry six questions with explanations if you want to see the format before you plan, and the <a href="/free-practice-questions/">free question guides</a> cover the topics that come up most. The staged, timed version across all eight areas is what <a href="/pricing/">Paralegal Quest</a> does for $20.</p>
+""",
+    },
 ]
 
 
