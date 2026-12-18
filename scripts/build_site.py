@@ -1317,6 +1317,53 @@ POSTS = [
 <p>The <a href="/practice-areas/">practice-area pages</a> each carry six questions with explanations if you want to see the format before you plan, and the <a href="/free-practice-questions/">free question guides</a> cover the topics that come up most. The staged, timed version across all eight areas is what <a href="/pricing/">Paralegal Quest</a> does for $20.</p>
 """,
     },
+    {
+        "slug": "ethics-questions-in-every-practice-area",
+        "title": "The Ethics Questions Hidden in Every Practice Area",
+        "h1": "The ethics questions hidden in every practice area",
+        "desc": "Ethics is 12 points of its own, and it also turns up inside civil litigation, family, estates and criminal questions. Six rules to spot wherever they appear.",
+        "date": "2026-12-18",
+        "lede": "The ethics section of the knowledge exam is 12 of the 100 points, which makes it easy to treat as one chapter to revise and forget. Half its questions will not be in that chapter at all. They will be inside a litigation scenario, a family matter, a probate question, with the ethics issue doing the work.",
+        "body": """
+<h2>Why the ethics questions do not stay in their section</h2>
+<p>The knowledge exam splits into ten domains, and Professional and Ethical Responsibility carries 12 points — more than contracts, torts or real estate on its own. But the rules that govern a lawyer's conduct also govern the facts of every other domain. A discovery dispute is a civil litigation question and a confidentiality question at the same time. A will drafted for two siblings with opposite interests is an estates question and a conflict-of-interest question at the same time.</p>
+<p>Questions written this way rarely say "under the Model Rules". They describe a situation and ask what the paralegal should do. The way to get them right is to know the six rules that generate most of them, and to recognise that the facts of the question are doing something a rule has an opinion about.</p>
+
+<h2>The six rules that show up everywhere</h2>
+<table>
+  <thead><tr><th>Rule</th><th>What it forbids or requires</th><th>Where it hides</th></tr></thead>
+  <tbody>
+    <tr><td><strong>1.6 Confidentiality</strong></td><td>No disclosure of information relating to the representation without informed consent</td><td>Discovery, client interviews, social media, family matters</td></tr>
+    <tr><td><strong>1.7 and 1.9 Conflicts</strong></td><td>No representing clients with directly adverse interests, or where the lawyer's own interest limits the representation</td><td>Estates, family, corporate, real estate closings</td></tr>
+    <tr><td><strong>5.3 Supervision</strong></td><td>The lawyer must supervise nonlawyer assistance; the paralegal works under the lawyer's direction</td><td>Every domain — it is the rule that defines the role</td></tr>
+    <tr><td><strong>5.5 Unauthorised practice</strong></td><td>A nonlawyer may not give legal advice, set fees, or represent a client in court</td><td>Contracts, landlord-tenant, family, intake</td></tr>
+    <tr><td><strong>4.2 and 4.3 Contact</strong></td><td>No communicating about the subject of the representation with a represented person; be clear with unrepresented people that you do not represent them</td><td>Litigation, debtor and creditor, personal injury</td></tr>
+    <tr><td><strong>1.15 Safekeeping property</strong></td><td>Client funds go in trust, kept separate, accounted for</td><td>Real estate closings, settlements, fees</td></tr>
+  </tbody>
+</table>
+
+<h2>How they surface inside each area</h2>
+<p><strong>Civil litigation.</strong> The favourite setting for a confidentiality or contact question. A paralegal calls the opposing party to confirm a deposition date, and the opposing party is represented — that is Rule 4.2, however routine the call. Or a witness offers information the client would rather not have disclosed. Ask whose information it is and who is allowed to receive it.</p>
+<p><strong>Family law.</strong> Two spouses come in together to discuss a divorce. The conflict is immediate and cannot be cured by a consent form, because their interests are directly adverse. The same facts appear in estate matters with two siblings and in real estate matters with a buyer and seller.</p>
+<p><strong>Estates and probate.</strong> The executor is also a beneficiary, or a child wants to change the will after the testator's death. The ethics issue is conflict and competence at once; a paralegal preparing the documents works under the lawyer's direction and cannot advise the client on what to put in them.</p>
+<p><strong>Contracts and business.</strong> A small business owner asks the paralegal whether a clause is enforceable. Answering is Rule 5.5, not a customer-service skill. Drafting the clause without a lawyer's review is the same problem from the other end.</p>
+<p><strong>Criminal law.</strong> The client wants to say something on the stand that the client has told the paralegal is untrue. The question is about candour to the tribunal and the lawyer's duties, and it almost always appears as a scenario rather than a vocabulary item.</p>
+<p><strong>Real estate and debtor–creditor.</strong> Money in an escrow account, a settlement cheque that arrives before the fee is settled, a creditor who calls a debtor represented by counsel. These are Rule 1.15 and Rule 4.2 questions dressed as property or collections questions.</p>
+
+<h2>How to spot the ethics question you were not expecting</h2>
+<p>Read the facts for three signals. <strong>Money that is not the lawyer's.</strong> If the client's funds are somewhere, Rule 1.15 applies. <strong>Two people with different interests.</strong> If the question has two clients on opposite sides of the same matter, look for a conflict. <strong>A request for advice.</strong> If a nonlawyer in the scenario is asked what to do, the answer is almost always that the paralegal may explain the law and procedure but not advise the client, and must refer the question to the supervising lawyer.</p>
+<p>If none of those is present, the question is probably checking the substantive area and not ethics. That matters, because candidates who see an ethics issue everywhere lose marks too.</p>
+
+<h2>Questions people ask</h2>
+<h3>How many points is ethics on the knowledge exam?</h3>
+<p>Professional and Ethical Responsibility is worth 12 of the 100 scored points — more than contracts (10), torts (10) or real estate (8). Check the current <a href="https://nala.org/about-the-cp-exam/">NALA specifications</a> for the version you will sit.</p>
+<h3>Can a paralegal take a client's money or set the fee?</h3>
+<p>No. Fee setting and the lawyer's business relationship with the client belong to the lawyer, and client funds go into a trust account the lawyer controls.</p>
+<h3>What if the client asks the paralegal for legal advice directly?</h3>
+<p>The paralegal may take the question and pass it to the supervising lawyer. Answering it is unauthorised practice of law, however well the paralegal knows the answer.</p>
+<p>The <a href="/practice-areas/">practice-area pages</a> each have questions where the ethics issue is part of the facts, and the <a href="/free-practice-questions/">free question guides</a> cover confidentiality and jurisdiction in more depth. The staged version across all eight areas is what <a href="/pricing/">Paralegal Quest</a> does for $20.</p>
+""",
+    },
 ]
 
 
