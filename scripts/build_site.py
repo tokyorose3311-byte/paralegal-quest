@@ -1364,6 +1364,60 @@ POSTS = [
 <p>The <a href="/practice-areas/">practice-area pages</a> each have questions where the ethics issue is part of the facts, and the <a href="/free-practice-questions/">free question guides</a> cover confidentiality and jurisdiction in more depth. The staged version across all eight areas is what <a href="/pricing/">Paralegal Quest</a> does for $20.</p>
 """,
     },
+    {
+        "slug": "contracts-and-torts-vocabulary-students-confuse",
+        "title": "Contracts and Torts Vocabulary Students Confuse",
+        "h1": "Contracts and torts vocabulary that costs marks",
+        "desc": "Fourteen pairs of contract and tort terms candidates mix up — void and voidable, assault and battery, actual and proximate cause — and how the exam flips them.",
+        "date": "2026-12-22",
+        "lede": "Contracts and torts are worth 10 points each on the knowledge exam and have almost no vocabulary in common with the rest of it. They are also the two areas where a single word swaps the answer: void against voidable, assault against battery, actual cause against proximate cause.",
+        "body": """
+<h2>Why these pairs get confused</h2>
+<p>Two terms sit next to each other in the textbook, apply to the same set of facts, and differ on one element. That is exactly the shape the exam likes, because a candidate who half-learned the rule can still be pulled to the wrong option by a familiar word. The fix is to learn each pair as a contrast rather than as two definitions, and to know which element separates them.</p>
+<p>The specification gives contracts 10 points (formation, rights and duties, enforcement and defences) and torts 10 points (negligence and strict liability). Both reward definitions that are precise enough to exclude the neighbouring term.</p>
+
+<h2>The pairs, side by side</h2>
+<table>
+  <thead><tr><th>Terms</th><th>The difference</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Void</strong> vs <strong>voidable</strong></td><td>A void contract has never had legal effect. A voidable one is valid unless one party elects to cancel it — a minor's contract, one induced by fraud.</td></tr>
+    <tr><td><strong>Voidable</strong> vs <strong>unenforceable</strong></td><td>Voidable means a party may cancel. Unenforceable means the contract is valid but a defence, such as the statute of frauds, bars the court from enforcing it.</td></tr>
+    <tr><td><strong>Rescission</strong> vs <strong>reformation</strong></td><td>Rescission unwinds the contract and returns the parties to their starting positions. Reformation rewrites the document to match what the parties actually agreed.</td></tr>
+    <tr><td><strong>Implied-in-fact</strong> vs <strong>quasi-contract</strong></td><td>An implied-in-fact contract is a real contract built from conduct. A quasi-contract is not a contract at all — restitution to prevent unjust enrichment.</td></tr>
+    <tr><td><strong>Consideration</strong> vs <strong>promissory estoppel</strong></td><td>Consideration is a bargained-for exchange. Promissory estoppel enforces a promise with no consideration where the promisee reasonably relied and injustice would follow.</td></tr>
+    <tr><td><strong>Assignment</strong> vs <strong>delegation</strong></td><td>Assignment transfers rights under the contract. Delegation transfers duties, and it does not release the original party unless there is a novation.</td></tr>
+    <tr><td><strong>Novation</strong> vs <strong>delegation</strong></td><td>A novation substitutes a new party with everyone's consent and extinguishes the original party's duty. A delegation alone leaves the original party liable.</td></tr>
+    <tr><td><strong>Condition</strong> vs <strong>breach</strong></td><td>A condition is an event that triggers or ends a duty. A breach is failure to perform a duty. Missing a condition may mean no duty ever arose; a breach means the duty arose and was not met.</td></tr>
+    <tr><td><strong>Liquidated damages</strong> vs <strong>penalty</strong></td><td>Liquidated damages are an agreed estimate, enforceable where actual damages are hard to estimate and the figure was reasonable when agreed. A penalty punishes and is not enforced.</td></tr>
+    <tr><td><strong>Expectation</strong>, <strong>reliance</strong>, <strong>restitution</strong></td><td>Expectation puts the injured party where performance would have. Reliance puts them where they were before the promise. Restitution returns the benefit conferred.</td></tr>
+    <tr><td><strong>Assault</strong> vs <strong>battery</strong></td><td>Assault is reasonable apprehension of imminent harmful or offensive contact. Battery is the contact itself. Assault needs awareness; battery does not.</td></tr>
+    <tr><td><strong>False imprisonment</strong> vs <strong>malicious prosecution</strong></td><td>False imprisonment is intentional confinement without consent. Malicious prosecution is starting criminal proceedings without probable cause, ending in the defendant's favour.</td></tr>
+    <tr><td><strong>Trespass to land</strong> vs <strong>nuisance</strong></td><td>Trespass is interference with a landowner's exclusive possession by entering or causing something to enter. Nuisance is substantial, unreasonable interference with use and enjoyment, often without any entry.</td></tr>
+    <tr><td><strong>Actual cause</strong> vs <strong>proximate cause</strong></td><td>Actual cause asks whether the injury would have happened but for the act. Proximate cause asks whether the injury is within the scope of the risk the duty guarded against, including foreseeability.</td></tr>
+    <tr><td><strong>Contributory</strong> vs <strong>comparative</strong> negligence</td><td>Contributory negligence was a total bar to recovery. Comparative negligence reduces the plaintiff's damages in proportion to fault.</td></tr>
+    <tr><td><strong>Libel</strong> vs <strong>slander</strong></td><td>Libel is written or broadcast defamation; slander is spoken. Slander per se — statements about a crime, disease, profession or chastity — is actionable without proof of special damages.</td></tr>
+  </tbody>
+</table>
+
+<h2>The four distinctions the exam leans on hardest</h2>
+<p><strong>Void, voidable, unenforceable.</strong> These three are not a ladder of severity. A void contract is a nullity from the start, and a court can say so whenever it appears. A voidable contract is fully effective until the party with the option cancels it; if that party performs instead, the contract stands. An unenforceable contract exists but cannot be proved or brought before a court, usually because a statute requires writing. A question that gives you a minor's purchase and asks for the status of the contract is looking for voidable; one about an oral agreement for land is unenforceable.</p>
+<p><strong>Assault and battery.</strong> The exam will describe a raised fist that stops short and ask what tort occurred. The answer is assault, because there was apprehension and no contact. Where the fist lands, the answer is battery, and assault too if the victim saw it coming. The element that separates them is contact, not anger.</p>
+<p><strong>Actual and proximate cause.</strong> Actual cause is the but-for test; it is almost always answered in one step. Proximate cause is the step candidates skip, because the question gives a chain of events and asks whether it is too remote. An intervening act breaks the chain unless it was foreseeable. Negligence requires both, and a question that fails proximate cause fails there even where the but-for link is clear.</p>
+<p><strong>Assignment, delegation and novation.</strong> Rights can be assigned without consent in most cases. Duties can be delegated, but delegation alone does not rid the delegator of liability. A novation needs the consent of all three parties and is the only one of the three that releases the original party. Questions often describe a contract taken over by a new party and ask whether the original party is still bound; the answer depends entirely on which of the three happened.</p>
+
+<h2>How to study a pair</h2>
+<p>Do not read the definitions again. Cover the right-hand column of the table and say out loud what separates each pair, then check. A pair you cannot separate in one sentence is one you will lose a mark on, because the exam will give you a fact that depends on exactly that difference. Ten minutes a day for a week beats an hour the night before.</p>
+
+<h2>Questions people ask</h2>
+<h3>Is an oral contract unenforceable?</h3>
+<p>Not automatically. Some contracts must be in writing under the statute of frauds, such as agreements for the sale of land or for a term longer than a year. Without a writing, those are unenforceable, not void.</p>
+<h3>Does comparative negligence mean the plaintiff always recovers something?</h3>
+<p>It usually reduces damages by the plaintiff's share of fault, and many jurisdictions bar recovery where the plaintiff is more at fault than the defendant. Read the rule the question states before applying it.</p>
+<h3>Is res ipsa loquitur a separate tort?</h3>
+<p>No. It is an inference of negligence, available where the instrument was under the defendant's exclusive control and the accident would not normally happen without negligence.</p>
+<p>The <a href="/practice-areas/">practice-area pages</a> carry worked questions on the areas the exam blends with these, and the <a href="/blog/what-is-on-the-cp-exam/">section-by-section breakdown</a> shows where contracts and torts sit on the paper. The staged bank across all eight areas is what <a href="/pricing/">Paralegal Quest</a> does for $20.</p>
+""",
+    },
 ]
 
 
