@@ -1418,6 +1418,53 @@ POSTS = [
 <p>The <a href="/practice-areas/">practice-area pages</a> carry worked questions on the areas the exam blends with these, and the <a href="/blog/what-is-on-the-cp-exam/">section-by-section breakdown</a> shows where contracts and torts sit on the paper. The staged bank across all eight areas is what <a href="/pricing/">Paralegal Quest</a> does for $20.</p>
 """,
     },
+    {
+        "slug": "hearsay-exceptions-ranked",
+        "title": "Hearsay Exceptions, Ranked by How Often Tested",
+        "h1": "Hearsay exceptions, ranked by how often they are tested",
+        "desc": "A study order for the hearsay exceptions: which carry most questions, the two that get confused, and the 804 group that needs an unavailable declarant.",
+        "date": "2026-12-25",
+        "lede": "No one publishes a frequency table for hearsay exceptions — NALA does not, and any list that claims to is guessing. What can be ranked is how the questions are written: a small number of exceptions carry most of the scenarios, because they are the ones with a clean distinction to test.",
+        "body": """
+<h2>How this ranking was built</h2>
+<p>The ranking below is not a count from NALA. It is the order I would study them in, based on the structure of the rules and the way a multiple-choice question has to be written to have one defensible answer. The top group are the exceptions that can be tested in one paragraph without extra facts. The middle group needs a second condition, such as unavailability. The bottom group is real but rare, and costs more study time than it earns.</p>
+<p>The full definition and the 801(d) exclusions are covered in the <a href="/free-practice-questions/hearsay/">hearsay guide</a>, so this piece is only the order and the traps.</p>
+
+<h2>Tier 1 — the two that answer most questions</h2>
+<p><strong>Excited utterance, Rule 803(2).</strong> A statement about a startling event, made while the declarant was still under the stress of it. The exam test is almost always the same: a statement made to a 911 operator or a police officer moments after an event, with no time to reflect. The phrase to look for is stress, not urgency.</p>
+<p><strong>Present sense impression, Rule 803(1).</strong> A statement describing or explaining an event or condition, made while the declarant was perceiving it or immediately after. The bare statement "the light was red" said as the crash happens is the classic. The difference from excited utterance is that a present sense impression needs no startling event — the event can be entirely ordinary — but it needs closer timing.</p>
+<p>Questions in this tier usually put both options in the answer choices, so the element that separates them decides the mark: a startling event and stress for excited utterance, timing and description for present sense impression.</p>
+
+<h2>Tier 2 — the records that carry a business or a hospital</h2>
+<p><strong>Statements for medical diagnosis or treatment, Rule 803(4).</strong> Statements made for, and reasonably pertinent to, medical diagnosis or treatment — history, symptoms, and the general cause of the injury. Patients are presumed to tell the truth to get care, which is the reasoning behind the exception.</p>
+<p><strong>Business records, Rule 803(6).</strong> A record of a regularly conducted activity, made at or near the time by someone with knowledge, kept in the course of a regularly conducted activity, and made as a regular practice. The exam adds a twist: a record kept for litigation is not made in the regular course of business, and a record full of gossip inside a properly kept file is hearsay within hearsay under Rule 805.</p>
+<p><strong>Public records, Rule 803(8).</strong> Records of an office's activities and matters observed under a legal duty. In a criminal case, the prosecution cannot use law enforcement observations under this rule. That exclusion is a favourite correct answer.</p>
+
+<h2>The 801(d) pair that is not an exception at all</h2>
+<p><strong>Opposing party statements, Rule 801(d)(2),</strong> and <strong>prior inconsistent statements under oath, Rule 801(d)(1)(A).</strong> These never reach the hearsay question, because Rule 801(d) defines them as not hearsay. A question asking whether a defendant's own admission is "hearsay but admissible under an exception" is offering the wrong path.</p>
+<p>The detail worth memorising on 801(d)(2): the statement need not be against the party's interest when made, and it must be offered against that party.</p>
+
+<h2>Tier 3 — the 803 series that needs a condition</h2>
+<p><strong>Then-existing condition, Rule 803(3).</strong> State of mind, emotion, sensation or physical condition, stated at the time. It does not admit a statement about a past fact, and courts differ on statements of future intention offered to prove future conduct — a classic distractor.</p>
+<p><strong>Recorded recollection, Rule 803(5).</strong> A record the witness once had knowledge of, made when the matter was fresh, and now not remembered well enough to testify. Note the remedy: the record may be read into evidence, but it is not admitted as an exhibit unless the adverse party offers it.</p>
+
+<h2>Tier 4 — the 804 group, which needs the declarant unavailable</h2>
+<p>These only apply where the declarant is unavailable as Rule 804(a) defines it: dead, ill, privileged, refusing, lacking memory, or absent after reasonable efforts. A question naming a live, present witness and then an 804 exception is a trap.</p>
+<ul>
+  <li><strong>Former testimony, 804(b)(1).</strong> Testimony given at another hearing where the party against whom it is offered had an opportunity and similar motive to develop it.</li>
+  <li><strong>A statement against interest, 804(b)(3).</strong> So contrary to the declarant's interest that a reasonable person would only have made it believing it true. It needs no corroboration in civil cases; in a criminal case where it is offered to exculpate the defendant, corroborating circumstances are required.</li>
+  <li><strong>Dying declaration, 804(b)(2).</strong> A statement about the cause or circumstances of the declarant's impending death, in a homicide prosecution or a civil case.</li>
+  <li><strong>Forfeiture by wrongdoing, 804(b)(6)</strong> — rarely tested, but recognisable: the party who procured the unavailability cannot object to the statement.</li>
+</ul>
+
+<h2>Tier 5 — real but rare</h2>
+<p>Ancient documents, market reports, learned treatises and the residual exception in Rule 807 appear in occasional questions and should be recognisable rather than studied in depth. The residual exception is the one to know a sentence about: a statement not covered by a listed exception but with equivalent guarantees of trustworthiness.</p>
+
+<h2>What this order is for</h2>
+<p>If you have an hour before a practice session, spend it on Tier 1 and the 801(d) pair. If a full practice exam keeps missing hearsay questions, your error is probably in Tier 1 or Tier 4, and Tier 4 errors are usually about forgetting that unavailability is a required condition.</p>
+<p>The <a href="/practice-areas/">practice areas</a> carry worked questions on the substantive rules these exceptions sit inside, and the <a href="/free-practice-questions/">free question guides</a> cover the surrounding topics. The staged version with explanations is what <a href="/pricing/">Paralegal Quest</a> does for $20.</p>
+""",
+    },
 ]
 
 
