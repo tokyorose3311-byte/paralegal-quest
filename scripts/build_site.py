@@ -1032,7 +1032,7 @@ POSTS = [
 <p>NALA's Certified Paralegal exam has two parts. The knowledge exam is three hours of multiple choice, administered year-round. The skills exam is two hours of writing, offered in February, April, July and October, and you must pass the knowledge paper before you can sit it:</p>
 <ul>
   <li><strong>Knowledge exam</strong> — 120 multiple-choice questions across the substantive areas: the US legal system, civil litigation, criminal law and procedure, contracts, torts, real property, estates and family law, plus the rules and ethics that run through them. One hundred questions are scored; twenty are unscored pretests that look identical.</li>
-  <li><strong>Skills exam</strong> — written assignments worth 30 points, testing legal writing, legal research, ethics and the practical judgement that does not fit in a multiple-choice box.</li>
+  <li><strong>Skills exam</strong> — a two-hour written essay worth 30 points: legal writing (10, split composition 7 and mechanics 3) and critical thinking (20, split relevant facts 4, issue spotting 7, analysis 7, conclusions 2). There is no research component in the published specification.</li>
 </ul>
 <p>Check the current <a href="https://nala.org/about-the-cp-exam/">specifications on NALA's site</a> before you build a plan — they are revised periodically, and every study hour should point at the version you will actually sit.</p>
 
@@ -1047,7 +1047,7 @@ POSTS = [
     <tr><td>4</td><td>Contracts and torts</td><td>Two short sessions a day rather than one long one — these are vocabulary-heavy.</td></tr>
     <tr><td>5</td><td>Real property, estates, family</td><td>Same, plus a weekly re-test of weeks 1&ndash;4 (20 questions, no notes).</td></tr>
     <tr><td>6</td><td>Rules, ethics and the codes</td><td>Learn where the rule lives: U.S. Code, C.F.R., FRCP, FRE, your state's adopted rules.</td></tr>
-    <tr><td>7</td><td>Skills: legal writing and research</td><td>Two full written answers under time. Have someone read them, or read them a day later with fresh eyes.</td></tr>
+    <tr><td>7</td><td>Skills: the two-hour written essay</td><td>Two full written answers under time. Have someone read them, or read them a day later with fresh eyes.</td></tr>
     <tr><td>8</td><td>Simulation and repair</td><td>Two timed halves of the knowledge exam, then spend the rest of the week only on what you missed.</td></tr>
   </tbody>
 </table>
@@ -1463,6 +1463,66 @@ POSTS = [
 <h2>What this order is for</h2>
 <p>If you have an hour before a practice session, spend it on Tier 1 and the 801(d) pair. If a full practice exam keeps missing hearsay questions, your error is probably in Tier 1 or Tier 4, and Tier 4 errors are usually about forgetting that unavailability is a required condition.</p>
 <p>The <a href="/practice-areas/">practice areas</a> carry worked questions on the substantive rules these exceptions sit inside, and the <a href="/free-practice-questions/">free question guides</a> cover the surrounding topics. The staged version with explanations is what <a href="/pricing/">Paralegal Quest</a> does for $20.</p>
+""",
+    },
+    {
+        "slug": "skills-exam-no-research-section",
+        "title": "What the CP Skills Exam Actually Grades",
+        "h1": "What the CP skills exam actually grades, and why there is no research section",
+        "desc": "The CP skills exam is a two-hour written essay worth 30 points, 10 for legal writing and 20 for critical thinking. What is graded and where marks go.",
+        "date": "2026-12-29",
+        "lede": "Candidates preparing for the skills exam often start by practising legal research and citation form. The published specification does not contain a research section at all. All 30 points are in one two-hour written essay, and they split into legal writing and critical thinking.",
+        "body": """
+<h2>What the specification lists</h2>
+<p>NALA's published <a href="https://nala.org/wp-content/uploads/2023/01/Certified-Paralegal-Exam-Specifications-2024.pdf">Certified Paralegal Exam Specifications</a> give the skills exam 30 points in two blocks. The wording of each block is the syllabus for what to practise.</p>
+<table>
+  <thead><tr><th>Block</th><th>Subitem</th><th>Points</th></tr></thead>
+  <tbody>
+    <tr><td rowspan="2"><strong>Legal Writing — 10</strong></td><td>Composition</td><td>7</td></tr>
+    <tr><td>Mechanics</td><td>3</td></tr>
+    <tr><td rowspan="4"><strong>Critical Thinking — 20</strong></td><td>Identification of relevant facts</td><td>4</td></tr>
+    <tr><td>Issue spotting</td><td>7</td></tr>
+    <tr><td>Analysis of facts and rules</td><td>7</td></tr>
+    <tr><td>Drawing conclusions</td><td>2</td></tr>
+  </tbody>
+</table>
+<p>The exam is administered in February, April, July and October, runs two hours, and you must pass the knowledge exam before you can sit it. Candidates have up to three attempts within 365 days of the authorization to test.</p>
+
+<h2>Where "legal authority" fits</h2>
+<p>NALA's page on the exam describes the graded abilities in four lines: identify which facts are relevant and state them concisely; identify the main issue and any secondary issues; identify the relevant legal authority and apply it to the facts; and draw persuasive logical conclusions. Those four lines map onto the critical thinking block, point for point.</p>
+<p>None of them says to find the authority. The specification lists no research subitem, and the two hours are writing time, not library time. The skill being measured is using the rule on the facts in front of you, which is a different exercise from knowing where a rule lives.</p>
+
+<h2>Where the marks actually go</h2>
+<p><strong>Composition is worth more than mechanics, seven to three.</strong> That single line should decide how the last two weeks go. Organisation — facts, issue, rule, analysis, conclusion, in the reader's order — earns far more than polish. Mechanics is three points of thirty, and a candidate who spends an evening on commas has traded the expensive marks for the cheap ones.</p>
+<p><strong>Critical thinking is two-thirds of the paper, and half of it is reading.</strong> Facts (4) and issue spotting (7) together come to eleven points before you write an argument. The candidates who lose those points skip straight to the writing, producing a general essay about the area of law instead of an answer to the question asked.</p>
+<p><strong>Analysis is worth seven, and it is where the rule has to meet the facts.</strong> Reciting a rule and then concluding is not analysis. The marker looks for the rule applied to this fact, then to that fact, and the counter-argument considered.</p>
+<p><strong>The conclusion is worth two.</strong> Small, but it must exist and must not sit on the fence. A firm answer that loses on analysis still earns the two; no answer earns nothing.</p>
+
+<h2>A workable order for the two hours</h2>
+<ol>
+  <li><strong>Read the fact pattern twice, with a pen.</strong> List the facts that bear on the question and cross out the ones that are background. Those lists are the four points for facts and the raw material for issues.</li>
+  <li><strong>Write the issues out before drafting.</strong> One sentence each, main issue first. Look for the secondary issue the facts are quietly setting up — a deadline, a conflict, a party who is not who they seem.</li>
+  <li><strong>Draft in the structure you would use at work</strong> — heading, facts, issue, rule, analysis, conclusion. Use the reader's order, not the order in which you thought of it.</li>
+  <li><strong>Leave ten minutes to check for the mechanics you can fix.</strong> Sentences, paragraph breaks, the spelling of the parties' names.</li>
+</ol>
+
+<h2>What to practise instead of research drills</h2>
+<p>Three exercises, in this order, and each takes twenty minutes:</p>
+<ul>
+  <li><strong>Facts only.</strong> Take a two-page fact pattern and write the facts statement. Then compare against the pattern to see which facts you left out.</li>
+  <li><strong>Issues only.</strong> From the same pattern, list every question you would answer, then mark the one you think is the main issue. This is the 7-point skill.</li>
+  <li><strong>A full answer under time.</strong> Ninety minutes for drafting, twenty for reading, ten for checking. Ask someone to read it, or read it a day later with fresh eyes.</li>
+</ul>
+<p>If you have an hour, do the issues exercise. It is the largest single block of the paper, at seven points, and the one candidates practise least.</p>
+
+<h2>Questions people ask</h2>
+<h3>Does the CP skills exam test legal research?</h3>
+<p>Not in the published 2024 specification, which contains no research subitem. If a future revision adds one, NALA revises the specifications and the revised document is the one that matters.</p>
+<h3>Is the skills exam separate from the knowledge exam?</h3>
+<p>Yes. You pass the knowledge exam first, then take the skills exam, which is offered four times a year.</p>
+<h3>How many attempts do I get?</h3>
+<p>Three attempts within 365 days of the authorization to test date.</p>
+<p>The <a href="/blog/skills-exam-legal-writing/">legal writing prompt guide</a> walks through one full answer at this length, and the <a href="/practice-areas/">practice-area pages</a> cover the substantive rules the essay will rely on. The staged version across all eight areas is what <a href="/pricing/">Paralegal Quest</a> does for $20.</p>
 """,
     },
 ]
