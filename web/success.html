@@ -118,6 +118,15 @@
     line-height: 1.6;
     margin-top: 4px;
   }
+  .review-ask {
+    margin-top: 20px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(201,162,75,0.25);
+    font-size: 13px;
+    color: rgba(242,233,216,0.75);
+    line-height: 1.6;
+  }
+  .review-ask a { color: var(--brass); }
 </style>
 </head>
 <body>
@@ -150,6 +159,11 @@
           2. Paste this code into the "School / classroom license" field.<br/>
           3. Click "Activate" — your scores will now count nationally.
           ${email ? `<br/><br/>A receipt was sent to <strong>${email}</strong>.` : ''}
+        </div>
+        <div class="review-ask">
+          Using the pilot? If you can spare a minute, send one line about how it went to
+          <a href="mailto:questforwondersbooks@gmail.com?subject=Paralegal%20Quest%20review">questforwondersbooks@gmail.com</a>.
+          Honest beats kind, and one real review helps the next student decide.
         </div>
       `;
       document.getElementById('copyBtn').addEventListener('click', () => {
