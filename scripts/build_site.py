@@ -567,7 +567,7 @@ def area_page(a):
     topics = "".join(f"<li>{t}</li>" for t in a["topics"])
     rel = "".join(
         f'<li><a href="/practice-areas/{s}">{AREA_BY_SLUG[s]["name"]}</a></li>' for s in a["related"]
-    )
+    ) + '<li><a href="/blog/ethics-questions-in-every-practice-area/">The ethics questions hidden in every practice area</a></li>' 
     q = a["sample"]
     more = a.get("more_questions", [])
     extra_questions = "".join(qa(*x) for x in more)
@@ -659,7 +659,7 @@ GUIDES = [
             ("A hospital record noting the patient's reported symptoms, made for treatment, is typically admissible as:", ["A business record only", "A statement for medical diagnosis or treatment", "Hearsay with no exception", "An opposing party statement"], 1, "Statements made to obtain medical diagnosis or treatment are excepted, and the record may also qualify as a business record."),
             ("Opposing counsel offers a witness's out-of-court statement to show that the listener was warned, not that the warning was true. The hearsay objection is:", ["Sustained, because the declarant is not present", "Sustained, because warnings are always hearsay", "Overruled, because the statement is offered for its effect on the listener", "Overruled, because the statement is an opposing party admission"], 2, "Offered to prove the listener heard and understood it — not for its truth — the statement is outside the definition of hearsay."),
         ],
-        "related": [("Burden of proof and the standards that apply", "/free-practice-questions/burden-of-proof"), ("Jurisdiction", "/free-practice-questions/jurisdiction"), ("Codes & Rules practice", "/practice-areas/codes-and-rules")],
+        "related": [("Burden of proof and the standards that apply", "/free-practice-questions/burden-of-proof"), ("Jurisdiction", "/free-practice-questions/jurisdiction"), ("Codes & Rules practice", "/practice-areas/codes-and-rules"), ("Hearsay exceptions, ranked by how often they are tested", "/blog/hearsay-exceptions-ranked/")],
     },
     {
         "slug": "jurisdiction",
@@ -696,7 +696,7 @@ GUIDES = [
             ("A federal court in the wrong district for a properly filed case should typically:", ["Dismiss for lack of subject matter jurisdiction", "Transfer venue", "Remand to state court", "Dismiss for lack of personal jurisdiction"], 1, "Wrong venue is cured by transfer, not dismissal — jurisdiction itself is intact."),
             ("A corporation is generally \"at home\", for general personal jurisdiction, where it is:", ["Registered to do business anywhere in the country", "Incorporated or has its principal place of business", "Suable on any claim arising from any contact", "Named in any pending federal action"], 1, "General jurisdiction over a corporation normally lies where it is incorporated or has its principal place of business — not merely wherever it does business."),
         ],
-        "related": [("Hearsay", "/free-practice-questions/hearsay"), ("Burden of proof", "/free-practice-questions/burden-of-proof"), ("Federal law practice", "/practice-areas/federal-law")],
+        "related": [("Hearsay", "/free-practice-questions/hearsay"), ("Burden of proof", "/free-practice-questions/burden-of-proof"), ("Federal law practice", "/practice-areas/federal-law"), ("State rules that trip up CP exam candidates", "/blog/state-rules-that-trip-up-candidates/")],
     },
     {
         "slug": "burden-of-proof",
@@ -717,7 +717,7 @@ GUIDES = [
             ("The burden of production is best described as:", ["The duty to persuade the factfinder", "The duty to come forward with evidence", "The duty to file a responsive pleading", "The duty to pay filing fees"], 1, "Production is about putting evidence forward; persuasion is about convincing the factfinder at the end."),
             ("The party who bears the burden of persuasion in a civil case is generally the:", ["Defendant", "Plaintiff", "Judge", "Jury"], 1, "The party bringing the claim carries the burden of persuading the factfinder."),
         ],
-        "related": [("Hearsay", "/free-practice-questions/hearsay"), ("Jurisdiction", "/free-practice-questions/jurisdiction"), ("Civil litigation practice", "/practice-areas/civil-litigation")],
+        "related": [("Hearsay", "/free-practice-questions/hearsay"), ("Jurisdiction", "/free-practice-questions/jurisdiction"), ("Civil litigation practice", "/practice-areas/civil-litigation"), ("What is actually on the CP exam, section by section", "/blog/what-is-on-the-cp-exam/")],
     },
 ]
 
@@ -850,6 +850,13 @@ def areas_hub():
   <p>Random flashcards test recall in a vacuum. A staged case tests recall <em>and</em> sequence — the thing that separates a paralegal who knows the rules from one who can run a file. Each stage has its own questions, its own explanation after every answer, and its own points.</p>
   <h2>Not sure where to start?</h2>
   <p>Begin with <a href="/practice-areas/civil-litigation">civil litigation</a> — it touches the most areas of practice — or take the <a href="/free-practice-questions/">free questions</a> first to see the format.</p>
+  <h2>Study guides</h2>
+  <ul>
+    <li><a href="/blog/contracts-and-torts-vocabulary-students-confuse/">Contracts and torts vocabulary students confuse</a></li>
+    <li><a href="/blog/ethics-questions-in-every-practice-area/">The ethics questions hidden in every practice area</a></li>
+    <li><a href="/blog/hearsay-exceptions-ranked/">Hearsay exceptions, ranked by how often they are tested</a></li>
+    <li><a href="/blog/what-is-on-the-cp-exam/">What is actually on the CP exam, section by section</a></li>
+  </ul>
 </section>"""
     return doc("practice-areas/", "Paralegal Practice Areas — Civil, Criminal, Family & More",
                "Eight staged practice areas for paralegal exam prep: civil litigation, criminal, family, estate, consumer, court procedures, codes and rules, and federal law.",
@@ -1080,6 +1087,7 @@ POSTS = [
 <h3>What score do I need?</h3>
 <p>Passing standards are set by NALA and change with the specifications. Read the current handbook rather than relying on a number from a forum post.</p>
 """,
+        "related": [("What is actually on the CP exam, section by section", "/blog/what-is-on-the-cp-exam/"), ("Building a study calendar around a full-time job", "/blog/study-calendar-around-a-full-time-job/"), ("What the CP skills exam actually grades", "/blog/skills-exam-no-research-section/"), ],
     },
     {
         "slug": "what-is-on-the-cp-exam",
@@ -1138,6 +1146,7 @@ POSTS = [
 <h3>How current are these weights?</h3>
 <p>These are the 2024 specifications. NALA revises them after periodic job analysis studies, so confirm against the published document for the year you sit.</p>
 """,
+        "related": [("How to study for the NALA CP exam in eight weeks", "/blog/how-to-study-for-the-nala-cp-exam/"), ("How to answer the skills exam's legal writing prompt", "/blog/skills-exam-legal-writing/"), ("The ethics questions hidden in every practice area", "/blog/ethics-questions-in-every-practice-area/"), ],
     },
     {
         "slug": "skills-exam-legal-writing",
@@ -1193,6 +1202,7 @@ POSTS = [
 <h3>How much law do I need to cite?</h3>
 <p>Enough relevant authority to answer the question, applied correctly. More citation is not more marks; the grading criteria reward application, not volume.</p>
 """,
+        "related": [("What the CP skills exam actually grades", "/blog/skills-exam-no-research-section/"), ("What is actually on the CP exam, section by section", "/blog/what-is-on-the-cp-exam/"), ("How to study for the NALA CP exam in eight weeks", "/blog/how-to-study-for-the-nala-cp-exam/"), ],
     },
     {
         "slug": "state-rules-that-trip-up-candidates",
@@ -1242,6 +1252,7 @@ POSTS = [
 <h3>Is it worth learning all nine community property states?</h3>
 <p>Worth recognising the list. It comes up in property and family questions, and knowing which system a state uses is faster than reasoning it out.</p>
 """,
+        "related": [("Subject matter vs personal jurisdiction, the difference", "/free-practice-questions/jurisdiction/"), ("Contracts and torts vocabulary students confuse", "/blog/contracts-and-torts-vocabulary-students-confuse/"), ("Hearsay exceptions, ranked by how often tested", "/blog/hearsay-exceptions-ranked/"), ],
     },
     {
         "slug": "study-calendar-around-a-full-time-job",
@@ -1316,6 +1327,7 @@ POSTS = [
 <p>Compress, do not extend. Move debtor and creditor and estates into the busy weeks, keep the weekend re-test, and protect the two 15-point domains.</p>
 <p>The <a href="/practice-areas/">practice-area pages</a> each carry six questions with explanations if you want to see the format before you plan, and the <a href="/free-practice-questions/">free question guides</a> cover the topics that come up most. The staged, timed version across all eight areas is what <a href="/pricing/">Paralegal Quest</a> does for $20.</p>
 """,
+        "related": [("How to study for the NALA CP exam in eight weeks", "/blog/how-to-study-for-the-nala-cp-exam/"), ("What is actually on the CP exam, section by section", "/blog/what-is-on-the-cp-exam/"), ("The ethics questions hidden in every practice area", "/blog/ethics-questions-in-every-practice-area/"), ],
     },
     {
         "slug": "ethics-questions-in-every-practice-area",
@@ -1363,6 +1375,7 @@ POSTS = [
 <p>The paralegal may take the question and pass it to the supervising lawyer. Answering it is unauthorised practice of law, however well the paralegal knows the answer.</p>
 <p>The <a href="/practice-areas/">practice-area pages</a> each have questions where the ethics issue is part of the facts, and the <a href="/free-practice-questions/">free question guides</a> cover confidentiality and jurisdiction in more depth. The staged version across all eight areas is what <a href="/pricing/">Paralegal Quest</a> does for $20.</p>
 """,
+        "related": [("State rules that trip up CP exam candidates", "/blog/state-rules-that-trip-up-candidates/"), ("Hearsay exceptions, ranked by how often tested", "/blog/hearsay-exceptions-ranked/"), ("Contracts and torts vocabulary students confuse", "/blog/contracts-and-torts-vocabulary-students-confuse/"), ],
     },
     {
         "slug": "contracts-and-torts-vocabulary-students-confuse",
@@ -1417,6 +1430,7 @@ POSTS = [
 <p>No. It is an inference of negligence, available where the instrument was under the defendant's exclusive control and the accident would not normally happen without negligence.</p>
 <p>The <a href="/practice-areas/">practice-area pages</a> carry worked questions on the areas the exam blends with these, and the <a href="/blog/what-is-on-the-cp-exam/">section-by-section breakdown</a> shows where contracts and torts sit on the paper. The staged bank across all eight areas is what <a href="/pricing/">Paralegal Quest</a> does for $20.</p>
 """,
+        "related": [("What is actually on the CP exam, section by section", "/blog/what-is-on-the-cp-exam/"), ("The ethics questions hidden in every practice area", "/blog/ethics-questions-in-every-practice-area/"), ("Building a study calendar around a full-time job", "/blog/study-calendar-around-a-full-time-job/"), ],
     },
     {
         "slug": "hearsay-exceptions-ranked",
@@ -1464,6 +1478,7 @@ POSTS = [
 <p>If you have an hour before a practice session, spend it on Tier 1 and the 801(d) pair. If a full practice exam keeps missing hearsay questions, your error is probably in Tier 1 or Tier 4, and Tier 4 errors are usually about forgetting that unavailability is a required condition.</p>
 <p>The <a href="/practice-areas/">practice areas</a> carry worked questions on the substantive rules these exceptions sit inside, and the <a href="/free-practice-questions/">free question guides</a> cover the surrounding topics. The staged version with explanations is what <a href="/pricing/">Paralegal Quest</a> does for $20.</p>
 """,
+        "related": [("Hearsay rule explained, with practice questions", "/free-practice-questions/hearsay/"), ("Burden of proof standards, with practice questions", "/free-practice-questions/burden-of-proof/"), ("The ethics questions hidden in every practice area", "/blog/ethics-questions-in-every-practice-area/"), ],
     },
     {
         "slug": "skills-exam-no-research-section",
@@ -1524,6 +1539,7 @@ POSTS = [
 <p>Three attempts within 365 days of the authorization to test date.</p>
 <p>The <a href="/blog/skills-exam-legal-writing/">legal writing prompt guide</a> walks through one full answer at this length, and the <a href="/practice-areas/">practice-area pages</a> cover the substantive rules the essay will rely on. The staged version across all eight areas is what <a href="/pricing/">Paralegal Quest</a> does for $20.</p>
 """,
+        "related": [("How to answer the skills exam's legal writing prompt", "/blog/skills-exam-legal-writing/"), ("How to study for the NALA CP exam in eight weeks", "/blog/how-to-study-for-the-nala-cp-exam/"), ("What is actually on the CP exam, section by section", "/blog/what-is-on-the-cp-exam/"), ],
     },
 ]
 
@@ -1557,6 +1573,10 @@ def blog_post(p):
          "mainEntityOfPage": f"{SITE}/blog/{p['slug']}/"},
         breadcrumb_schema([("Home", "/"), ("Blog", "/blog/"), (p["title"], f"/blog/{p['slug']}/")]),
     ]
+    related_html = ""
+    if p.get("related"):
+        _items = "".join(f'<li><a href="{href}">{label}</a></li>' for label, href in p["related"])
+        related_html = f'<section class="wrap"><div class="prose"><h2>Read next</h2><ul>{_items}</ul></div></section>'
     body = f"""{crumbs([("Home", "/"), ("Blog", "/blog/"), (p["title"], None)])}
 <section class="wrap">
   <p class="eyebrow">Study guide</p>
@@ -1564,6 +1584,7 @@ def blog_post(p):
   <p class="lede">{p["lede"]}</p>
 </section>
 <section class="wrap"><div class="prose">{p["body"]}</div></section>
+{related_html}
 <section class="wrap">
   <div class="cta-band">
     <h2>Practise, don't just read</h2>
