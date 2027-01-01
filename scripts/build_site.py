@@ -1541,6 +1541,64 @@ POSTS = [
 """,
         "related": [("How to answer the skills exam's legal writing prompt", "/blog/skills-exam-legal-writing/"), ("How to study for the NALA CP exam in eight weeks", "/blog/how-to-study-for-the-nala-cp-exam/"), ("What is actually on the CP exam, section by section", "/blog/what-is-on-the-cp-exam/"), ],
     },
+    {
+        "slug": "standards-of-proof-preponderance-clear-and-convincing",
+        "title": "Clear and Convincing vs Beyond a Reasonable Doubt",
+        "h1": "Preponderance, clear and convincing, beyond a reasonable doubt: which one applies",
+        "desc": "The three standards of proof, what separates them, which kinds of case carry each, and how exam questions use them in a scenario rather than a definition.",
+        "date": "2027-01-01",
+        "lede": "The three standards of proof are easy to recite and easy to mix up in a question, because exam questions rarely ask you to define them. They give you a proceeding and ask whether the evidence is enough, and the answer depends on which standard attaches to that kind of claim.",
+        "body": """
+<h2>The ladder</h2>
+<p>Three standards sit in order. The higher the stake, the more certainty the law asks of the party carrying the burden. The <a href="/free-practice-questions/burden-of-proof/">burden of proof guide</a> has the definitions; this piece is about which one applies where.</p>
+<table>
+  <thead><tr><th>Standard</th><th>What it asks</th><th>Where it applies</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Preponderance of the evidence</strong></td><td>More likely true than not — a feather on the scale</td><td>Most civil claims: negligence, breach of contract, most property and debt disputes</td></tr>
+    <tr><td><strong>Clear and convincing evidence</strong></td><td>Highly probable; a firm belief that the claim is true</td><td>Fraud, termination of parental rights, punitive damages, some will contests, civil commitment</td></tr>
+    <tr><td><strong>Beyond a reasonable doubt</strong></td><td>No reasonable doubt remains on each element</td><td>Criminal convictions, element by element; also some quasi-criminal matters</td></tr>
+  </tbody>
+</table>
+<p>No percentage is fixed to any of them. Questions that offer "51%", "75%" or "95%" are testing whether you know the standards are qualitative, and clear and convincing has no exact figure attached to it.</p>
+
+<h2>Which standard applies to which case</h2>
+<p><strong>The default in a civil case is preponderance.</strong> A negligence claim, a contract dispute, a collection action — all preponderance. That is what "the balance of probabilities" means, and it is why a civil plaintiff can win on evidence that would not convict anyone.</p>
+<p><strong>Clear and convincing is attached to particular issues, not to whole areas of law.</strong> Fraud in a civil case is the clearest example: the case itself is civil, but the fraud allegation carries a higher standard. The same is true of punitive damages, termination of parental rights, a will contest turning on undue influence, and civil commitment. A question will often describe a civil suit and mention one of those issues in the facts — that mention is the signal that the standard changes for that issue.</p>
+<p><strong>Beyond a reasonable doubt belongs to the criminal case.</strong> It applies to every element the prosecution must prove. Two consequences the exam tests: a defendant who is acquitted can still be sued civilly for the same conduct on preponderance, and a civil jury is never told to apply reasonable doubt to a negligence claim.</p>
+
+<h2>The two burdens, and why they get mixed up</h2>
+<p>Every standard comes with two burdens. The <strong>burden of persuasion</strong> is the duty to convince the factfinder at the end, and it stays with the party who brought the claim. The <strong>burden of production</strong> is the duty to come forward with enough evidence to keep the issue alive, and it can shift during the case — once the plaintiff produces enough, the defendant must answer or the judge takes the issue from the jury.</p>
+<p>Questions mix these two on purpose. A question asking who bears the burden of proof at the close of trial is asking about persuasion. One asking who must now present evidence after the plaintiff's case is asking about production.</p>
+
+<h2>How the questions are actually written</h2>
+<p>Expect a short scenario, then one of these shapes:</p>
+<ul>
+  <li><strong>What standard applies?</strong> Read the proceeding first. Criminal case — reasonable doubt. Civil case — preponderance, unless one of the higher-standard issues is named in the facts.</li>
+  <li><strong>Is the evidence sufficient?</strong> This is rarely asking you to weigh it. It is asking whether the stated evidence meets the standard for that kind of case.</li>
+  <li><strong>What happens if the plaintiff does not meet the standard?</strong> The claim fails, and that is the judgment for the defendant. If a defendant is acquitted on reasonable doubt, a later civil suit is still possible because the standard there is preponderance.</li>
+  <li><strong>Who must prove what?</strong> The party bringing the claim carries persuasion. For an affirmative defence, the defendant usually carries the burden on that defence.</li>
+</ul>
+
+<h2>Answering one in order</h2>
+<ol>
+  <li>Identify the proceeding: criminal or civil.</li>
+  <li>If civil, scan the facts for the higher-standard issues — fraud, punitive damages, parental rights, undue influence, commitment.</li>
+  <li>Name the standard and its test in a phrase.</li>
+  <li>Check whether the question is asking about persuasion or production.</li>
+</ol>
+<p>That order takes ten seconds and removes the two most common errors: applying reasonable doubt to a civil claim, and applying plain preponderance to an allegation of fraud inside one.</p>
+
+<h2>Questions people ask</h2>
+<h3>Can the same facts give two different results in criminal and civil court?</h3>
+<p>Yes. An acquittal means the prosecution did not prove guilt beyond a reasonable doubt. A civil plaintiff suing over the same events only needs a preponderance, so a civil judgment is possible after a criminal acquittal.</p>
+<h3>Is clear and convincing higher or lower than reasonable doubt?</h3>
+<p>Lower. It is higher than preponderance and lower than beyond a reasonable doubt, and it is reserved for particular issues rather than whole categories of case.</p>
+<h3>Who carries the burden of proof in a criminal trial?</h3>
+<p>The prosecution, on every element. Defence counsel does not have to prove innocence.</p>
+<p>The <a href="/blog/what-is-on-the-cp-exam/">section-by-section breakdown of the CP exam</a> shows where these questions sit on the paper, and the <a href="/practice-areas/">practice-area pages</a> carry worked questions where a standard decides the answer. The staged bank across all eight areas is what <a href="/pricing/">Paralegal Quest</a> does for $20.</p>
+""",
+        "related": [("Burden of proof standards, with practice questions", "/free-practice-questions/burden-of-proof/"), ("What is actually on the CP exam, section by section", "/blog/what-is-on-the-cp-exam/"), ("Contracts and torts vocabulary students confuse", "/blog/contracts-and-torts-vocabulary-students-confuse/")],
+    },
 ]
 
 
